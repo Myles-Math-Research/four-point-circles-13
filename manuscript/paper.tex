@@ -1,0 +1,1130 @@
+% Independent preprint. The upstream JMLR style is unmodified.
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tikz}
+\hypersetup{pdftitle={Four-Point Circles on Thirteen Points},pdfauthor={}}
+\ShortHeadings{Four-Point Circles on Thirteen Points}{}
+\firstpageno{1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb{RP}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\typ}[2]{#1\mathord{/}#2}
+
+\begin{document}
+\title{Four-Point Circles on Thirteen Points}
+\author{}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+How many distinct circles can pass through exactly four of thirteen given points?
+We prove that the maximum is 55. Stretching a regular thirteen-gon gives the
+known lower bound. For the upper bound we prove a stronger result for planes
+through exactly four of thirteen points in real projective three-space with
+no three collinear. A putative 56th plane forces two points to lie on at
+least 18 such planes each. Projecting from these two points gives two
+twelve-point configurations whose pencils of lines must agree. An exact
+enumeration of these configurations and their possible identifications
+gives a sharp bound of 53 in this case, falling to 51 for circles.
+We give exact verification programs and a Lean proof of the maximum
+that makes the finite computations explicit.
+\end{abstract}
+
+\begin{keywords}
+incidence geometry, orchard problem, four-point circles, projective geometry
+\end{keywords}
+
+\section{The problem}
+
+Four points on a circle give one circle. Add a fifth point to that same
+circle and its contribution drops to zero. This distinction matters both
+for constructions and for upper bounds. Let $a(n)$ be the maximum, over
+sets of $n$ distinct points of $\R^2$, of the number of Euclidean circles
+containing exactly four of them. Straight lines do not count. There are
+no restrictions on collinearities or on larger concyclic sets.
+
+\begin{theorem}\label{thm:main}
+We have $a(13)=55$. Even if four-point lines also count, the maximum is 55.
+\end{theorem}
+
+The question occurs in \citet{oeis} and in the thirteen-point problem
+of \citet{lts}. The large-$n$ theorem of \citet[Theorem~1.3]{lin} gives
+$(n-1)(n-2)(n-3)/24$ for sufficiently large odd $n$. The construction
+already works at 13. The issue is whether a small exceptional configuration
+can do better. The analogous extremal theorem in projective three-space
+also has a sufficiently-large hypothesis \citep[Corollary~1.3]{space}.
+
+Write $m(S)$ for the number of planes meeting a set $S\subset\PP^3$ in
+exactly four points, and $d(P)$ for the number of these planes containing
+$P\in S$. We call $d(P)$ the degree of $P$. In a planar configuration we
+use the same terminology for four-point circles and lines counted together.
+
+\begin{theorem}\label{thm:space}
+For thirteen distinct points in $\PP^3$ with no three collinear,
+$m(S)\le 55$. If two distinct points have degree at least 18 each, then
+$m(S)\le 53$. Both bounds are sharp.
+\end{theorem}
+
+\begin{theorem}\label{thm:quadric}
+For thirteen distinct points in $\R^2$, if two distinct points have
+degree at least 18 each, there are at most 51 four-point circles and
+four-point lines in total. Equality is possible with no three points
+collinear.
+\end{theorem}
+
+The reason two projections help is numerical. One projection gives a
+degree bound of 19, hence $m(S)\le61$. But
+\[
+            19+12\cdot17=223<224=4\cdot56 .
+\]
+Thus any counterexample to the first bound in Theorem~\ref{thm:space}
+must satisfy the hypothesis of the second. We first classify the possible
+projections at degrees 18 and 19. In each, the image of the other center
+is marked. The remaining eleven labels determine a pencil of lines through
+the mark. Both pencils describe the same planes through the two centers.
+Three corresponding directions fix the projectivity of the pencils,
+and a fourth recovers a chart parameter. This reduces the final check to
+polynomials in one variable, including where incidences change.
+
+\paragraph{Earlier work.}
+For the bound of 19 for twelve points, see
+\citet[Theorems~3 and~7]{bgs}. Their note added in proof
+(p.~422) credits J.~Nov\'ak with an earlier proof in 1970
+of the impossibility of 20.
+See also \citet[Theorem~B(i)]{kuhne} for a field-independent treatment in
+the dual setting. \citet{bokowski} determined the three realizable
+types with 19 triple points. The use of a pair of high-degree points
+in circle searches has precedent in a 2022 discussion and its associated
+computational archive \citep{forum,archive}. The candidates in the archive's
+\file{data/ta12/all12n} table include representatives of all seventeen types used here.
+Projective correspondence of the two pencils and reconstruction from
+two views are classical \citep[Theorems~1 and~3]{stachel}. Our contribution is a finite
+upper bound with an exhaustive check of real realizations, including
+extra collinearities, all identifications of the two projections and
+exceptional parameter values. We give the proof for thirteen points
+without using a threshold from a structure theorem.
+
+\section{The construction and the lift}\label{sec:lower}
+
+Put $\zeta=\exp(2\pi\mathrm i/13)$ and take the thirteen points
+\begin{equation}\label{eq:ellipse}
+ p_k=(\cos(2\pi k/13),\,2\sin(2\pi k/13)),
+ \qquad k\in\Z/13\Z .
+\end{equation}
+This is the ellipse construction of \citet[Proposition~3.3 and Section~4.1]{lin}.
+See also Du's comment in \citet{oeis}. We recall the short proof.
+
+\begin{figure}[tb]
+\centering
+\input{ellipse.tex}
+\caption{A circle through all thirteen vertices contributes zero. After the
+vertical stretch the highlighted vertices $1,5,8,12$ lie on a circle
+containing no other vertex. Their sum is $26$.}
+\label{fig:ellipse}
+\end{figure}
+
+\begin{lemma}\label{lem:ellipse}
+Four distinct labels give a circle if and only if their sum is zero
+modulo 13. Every such circle contains exactly those four points.
+\end{lemma}
+\begin{proof}
+A line meets the ellipse in at most two points, so any three distinct
+points determine a unique circle. In its equation
+$x^2+y^2+ux+vy+w=0$, substitute $x=(z+z^{-1})/2$ and
+$y=(z-z^{-1})/\mathrm i$. Multiplication by $z^2$ gives a quartic
+with leading and constant coefficients both $-3/4$. Its four roots,
+with multiplicity, have product one. Given three of our roots, the
+fourth must therefore be the inverse of their product. It is a
+thirteenth root of unity and may repeat a root already used. When it
+is new, it completes the circle. A fifth distinct root is impossible.
+\end{proof}
+Translating the labels of a four-subset by one adds four to its sum.
+This permutes the thirteen possible sums cyclically, so each occurs
+$\bin{13}{4}/13=55$ times. This proves the lower bound.
+
+\paragraph{A check at one vertex.}
+The labels $0,1,2$ require $10$ as the fourth label. The triples
+$0,1,11$ require $1$ again, and $0,1,12$ require $0$ again. This gives
+a quick count of the circles through $0$. Choose two of the twelve
+nonzero labels $u,v$, leaving $-u-v$ as the required label.
+Of the 66 pairs, six have $v=-u$. Twelve more have the form
+$\{u,-2u\}$, with $u\ne0$ the repeated label. These pairs are distinct
+since interchanging the roles would force $4u=u$. Every valid circle
+through $0$ gives three pairs. Its degree is therefore $(66-6-12)/3=16$.
+Multiplication by a unit modulo 13 acts transitively on nonzero labels
+and preserves the sum condition. Each of the other twelve vertices has
+degree $(4\cdot55-16)/12=17$.
+
+\paragraph{Passing to planes.}
+Lift each affine point to the projective point represented by
+\begin{equation}\label{eq:lift}
+                   L(x,y)=(x,y,x^2+y^2,1).
+\end{equation}
+No three lifted points are collinear. On an affine line of nonconstant
+$(x,y)$ the squared norm has a strictly positive quadratic coefficient,
+so it can agree with a linear function at most twice. A vertical line
+meets the graph at most once. A plane through four lifted points cuts
+the graph in either a line in the original coordinates, or, after
+division by the coefficient of the third coordinate, a circle of positive
+radius. Each circle or line through four points gives precisely one
+such plane, and any fifth incidence is preserved. Thus $m(L(S))$ counts
+exactly the four-point circles and lines. The construction also proves
+sharpness of the unrestricted space bound. It remains to prove the
+upper bounds and the two degree-constrained examples.
+
+\section{One projection}\label{sec:charts}
+
+Let $S$ be as in Theorem~\ref{thm:space}. Projection from $A\in S$ means
+taking the images of the other twelve points in the projectivization of
+$\R^4/\langle A\rangle$. Here and below we use the same letter for a
+projective point and a nonzero representative. Two images coincide only
+if they and $A$ were on one line. A plane through $A$ induces a line
+in the quotient, and conversely. In particular $d(A)$ equals the number
+of \emph{exact} three-point lines in a set of twelve distinct points of
+$\PP^2$. A line containing four or more points contributes nothing.
+All arguments allow this possibility. If $S$ is coplanar, $m(S)=0$.
+
+\subsection{Combinatorial coverage}
+
+Record the exact three-point lines as a family $T$ of triples on twelve
+labels. Every pair is used at most once. At a label there can be at most
+$\lfloor11/2\rfloor=5$ triples. Thus $b=\abs{T}\le20$.
+The \emph{leave} $G$ consists of the unused pairs. It has $e=66-3b$
+edges and every vertex has odd degree. The complement of $G$ is
+partitioned into the triangles in $T$. Any line of size at least four
+requires a clique in $G$ on all its labels.
+
+\begin{lemma}\label{lem:packing}
+Up to permutation, there are exactly $9{,}805$, $511$ and $5$ triple
+systems with $b=18,19,20$ respectively.
+\end{lemma}
+\begin{proof}
+The following check certifies completeness of the supplied lists without
+using their generating program. For each $e$, the total number of
+\emph{labeled} odd-degree graphs is
+\begin{equation}\label{eq:odd}
+ \frac{1}{2^{12}}\sum_{i=0}^{12}(-1)^i\bin{12}{i}
+ [x^e]\,(1-x)^{i(12-i)}(1+x)^{66-i(12-i)} .
+\end{equation}
+Indeed, assign signs $\eps_v$ independently to the vertices, multiply
+$\prod_{uv}(1+x\eps_u\eps_v)$ over unordered pairs by $\prod_v\eps_v$,
+and average. Only odd degrees survive.
+
+Read the distinct leaves from the supplied rows. At $b=18$ add the
+disjoint union $K_4\sqcup K_2\sqcup K_{1,5}$, which has no decomposition
+of its complement. Test pairwise nonisomorphism and compute each
+automorphism group by assigning images one vertex at a time, preserving
+degrees, neighbor degree multisets and adjacency to previously mapped
+vertices. This tries every isomorphism. The sum of
+$12!/\abs{\operatorname{Aut}(G)}$ agrees with~\eqref{eq:odd} in each
+case. Hence no leave is missing.
+
+For a remaining edge set $E$ of the complement, let $N(\varnothing)=1$.
+Fix its first edge $uv$ whenever $E$ is nonempty and compute
+\[
+ N(E)=\sum_{\{uv,uw,vw\}\subseteq E}
+ N\bigl(E\setminus\{uv,uw,vw\}\bigr),
+\]
+where the sum ranges over $w\ne u,v$. Each decomposition uses exactly
+one such triangle. For each leave, expand its supplied systems under all
+leave automorphisms. Store each image as a sorted list of triple indices,
+check the resulting sets for disjointness between representatives, and
+count their union. The result equals $N(E)$ for that leave's complement.
+Any overlap would send one listed system to another by composing a
+permutation with the inverse of the other. Thus every isomorphism
+class occurs exactly once.
+\end{proof}
+The leaves also locate every possible collinearity of size at least
+four. Table~\ref{tab:comb} gives the counts before coordinate tests.
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$b$ & $e$ & Leaves & Labeled leaves & Systems & Labeled systems\\
+\midrule
+20 & 6 & 1 & 10,395 & 5 & 1,197,504,000\\
+19 & 9 & 7 & 16,098,720 & 511 & 220,234,291,200\\
+18 & 12 & 88 & 2,389,603,920 & 9,805 & 4,588,249,881,600\\
+\bottomrule
+\end{tabular}
+\caption{Verification by leaves. The two columns without a labeling
+qualifier count isomorphism types. Only 65 of the 9,805 systems at
+level 18 have a four-clique in the leave, each with one. There are
+none at the two higher levels.}
+\label{tab:comb}
+\end{table}
+
+\subsection{Recovering coordinates}
+
+We use labels $0,1,\ldots,9,\mathrm a,\mathrm b$ for the integers
+from 0 to 11. A type $\typ{b}{j}$ means row $j$ (starting at one)
+of the file for $b$ triples. A \emph{chart} gives twelve homogeneous
+rows of three integer polynomials in $t$, and possibly a univariate
+equation $F(t)=0$. We require the rows to represent distinct points
+with exactly the prescribed three-point lines. A free chart has no
+equation, but still has these nonvanishing and incidence requirements.
+
+\begin{lemma}\label{lem:charts}
+No system at level 20 has a real realization. At levels 18 and 19 the
+charts in Table~\ref{tab:charts} cover every real realization in its
+given labeling up to projectivity. The sole additional line of size at
+least four is the line on $0,7,\mathrm a,\mathrm b$ in $\typ{18}{8302}$.
+\end{lemma}
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+$b$ & Equation degree & Row numbers\\
+\midrule
+18 & 2 & 2588, 5243, 6056, 8302, 9099\\
+   & 3 & 1673, 2498, 2528, 2587, 5253\\
+   & 5 & 2527, 5241\\
+   & free & 4701, 9772\\
+\addlinespace
+19 & 2 & 238\\
+   & free & 488, 491\\
+\bottomrule
+\end{tabular}
+\caption{All retained charts. The level-19 rows correspond respectively
+to C2, C6 and C7 in \citet{bokowski}. The degree refers to the defining
+equation and can exceed the number of real roots.}
+\label{tab:charts}
+\end{table}
+
+\begin{proof}
+We give the verification rules in detail. The finite calculations are
+replayed by \file{audit_frame.py} and \file{audit_replay.py}.
+
+\emph{Frame and ordering.}
+Choose two listed lines $abi,cdi$ sharing $i$. Any three of $a,b,c,d$
+include two from one of these lines and a point outside it. Thus
+$a,b,c,d$ form a projective frame. Send them, in order, to the three
+coordinate points and $(1,1,1)$. This is possible by choosing
+representatives of the first three as a basis and rescaling by the
+three nonzero coordinates of the fourth.
+
+If a new point lies on two listed lines whose other points are known,
+write it as $(P_j\times P_k)\times(P_l\times P_m)$. The lines are
+distinct by exactness. If only one such line is used, write the point
+as $P_j+xP_k$ with a fresh parameter $x\ne0$. Both coefficients were
+nonzero before rescaling since the point differs from both endpoints.
+Try frames and orders until all labels are known. The check validates
+one successful order per input, which suffices for all realizations.
+The numbers of orders used with one and two parameters respectively
+are $(8493,1312)$ at level 18, $(450,61)$ at level 19 and $(0,5)$
+at level 20.
+
+\emph{Necessary equations.}
+For each listed triple not used in the construction, set its three-row determinant to zero.
+Throughout, the rows of equations are integer polynomials in at most
+two nonzero variables $x,y$. The following operations preserve every
+possible solution, taking the union if a branch is split.
+\begin{enumerate}
+\item Combine two equations after multiplication by integer monomials.
+Divide out common integer content or powers of $x,y$. Equations may be
+dropped if only necessary conditions are needed.
+\item When $p=qr$ has been checked by multiplication, replace $p=0$
+by two branches $q=0$ and $r=0$. Identical factors need one branch.
+\item To show that a test polynomial vanishes, reduce it to zero by
+canceling monomials against the equations. A reduction step with a
+nonzero integer multiplier $c$ replaces $h$ by $ch-mp$, where $m$ is
+an integer monomial and $p=0$ is known. On a solution, vanishing of
+the new test implies vanishing of the old one.
+\end{enumerate}
+The implementation orders monomials lexicographically and also cancels
+the leading monomials of pairs at their least common multiple. The proof
+uses only the implications just stated. No premise about an elimination
+algorithm finding all polynomial consequences is needed.
+
+\emph{Exclusions.}
+Discard a branch when two representative vectors have zero cross
+product or a fourth point is forced onto a listed line. A required
+equation with no permitted real zero also discards a branch. The tests
+are a positive sum of even monomials in nonzero variables, a quadratic
+with negative discriminant, or a univariate positivity check. In the
+last check substitute
+\[
+         -z,\qquad 1+z,\qquad
+         \frac{z}{2+2z},\qquad\frac{1+2z}{2+2z},
+         \qquad z\ge0 .
+\]
+These ranges cover $\R$. After clearing a positive denominator, check
+nonnegative coefficients and positive constant term, reversing the
+overall sign beforehand if appropriate.
+
+If another triple is forced to be collinear, it cannot be an unlisted
+exact three-point line. Try every possible fourth point. A pair already
+on a listed line makes that extension impossible. Otherwise add the
+fourth-point equation and check for a contradiction by the same rules.
+Discard the original branch only if every extension is impossible.
+This is important when moving between degrees 18 and 19.
+
+\emph{Retained branches.}
+For every remaining branch the verifier takes $t=x$ or $t=y$. It
+reduces the supplied chart equation, if present, and the cross product
+of each chart row with its constructed row to zero. It verifies that
+the chart rows are nonzero by direct equality, by deducing $1=0$ from
+a zero row, or by comparing with the constructed row up to a power of
+$2x^2+2x+1>0$. A successful match is required on every retained branch.
+This gives Table~\ref{tab:charts}.
+
+For each chart, inspect the four-subsets whose pairs are all in the
+leave. The only such subset in the retained tables is the one in the
+statement. All four of its triple determinants vanish modulo the
+chart equation. For all other triples outside the prescribed lines,
+nonvanishing is necessary by exactness. For finite charts these
+determinants are coprime to the defining polynomial. For free charts
+the verifier records their nonzero product up to repeated factors.
+Every pair occurs in some nonvanishing triple, ensuring nonzero,
+distinct points. This proves the lemma.
+\end{proof}
+In particular, this calculation recovers the degree bound $d(A)\le19$
+without any assumption on the sizes of the remaining lines.
+
+\paragraph{The exceptional four-point line.}
+As a worked case, the triples in $\typ{18}{8302}$ are
+\[
+\begin{array}{lllllllll}
+013 &025 &048 &069 &12\mathrm a &145 &167 &19\mathrm b &237\\
+246 &28\mathrm b &34\mathrm b &359 &368 &479 &56\mathrm a &578 &89\mathrm a .
+\end{array}
+\]
+Use frame $1,3,2,5$. Intersect lines $13,25$ to obtain $0$.
+Put $P_4=P_5+xP_1$ and $P_6=P_2+yP_4$. For $7,8,9,\mathrm a,\mathrm b$
+take the intersections of the respective pairs
+$(16,23)$, $(04,36)$, $(06,35)$, $(12,56)$ and $(19,28)$.
+The equations from $479$ and $578$ give
+\[
+      x(y+1)(xy+y-1)=0,\qquad x+2xy+y=0 .
+\]
+We have $x\ne0$ and $y+1\ne0$, since the determinant on $137$ is
+$-(1+y)$ and $013$ is exact. Hence $x=y-2$ and $y^2=y+1$.
+The four rows in question become
+\[
+ (-1,-1,0),\quad(0,-y,-1-y),\quad(1-y,0,1),\quad(-2y,-4y,-2y-2).
+\]
+They all satisfy $X-Y+(y-1)Z=0$. Ignoring such a line would lose an
+entire projection type.
+
+\section{Reconstructing from two centers}\label{sec:two}
+
+Suppose $A,B$ are distinct points of degrees at least 18. Choose
+coordinates with $A=e_4$ and $B=e_3$. Each remaining row has the form
+$(x_i,y_i,z_i,w_i)$, where $(x_i,y_i)\ne(0,0)$. The projections from
+$A$ and $B$ are respectively $(x_i,y_i,z_i)$ and $(x_i,y_i,w_i)$.
+In either projection the opposite center is marked, with image
+$O=(0,0,1)$. Group the eleven other labels by the lines they determine
+with $O$. A group of size two means a plane through both centers with
+exactly four points. A group of size three means a five-point plane.
+
+A group corresponds to a direction $(x_i:y_i)$ on the projective line.
+Both lists of groups refer to the same directions in the quotient by
+$\langle A,B\rangle$. We must compare them up to a single projectivity.
+There are at least three directions, since no group has more than
+three labels.
+
+\begin{lemma}\label{lem:glue}
+Fix the two marked projections and a bijection between their eleven
+remaining labels. A necessary condition for a realization is that the
+bijection preserve the groups and identify their directions by a
+projectivity. If this holds, choosing any three distinct corresponding
+directions determines a reconstructed array containing every such
+realization up to a projective transformation and row scaling.
+\end{lemma}
+\begin{proof}
+Necessity follows from the common quotient. For reconstruction,
+write $P_i$ for the rows of one chart and $r$ for its mark. Use
+representatives $a,b,c$ from three ordered groups and set
+$[i,j]=\det(P_r,P_i,P_j)$. Apply the linear map
+\begin{equation}\label{eq:norm}
+ P_i\longmapsto (U_i,V_i,Z_i)
+ =\bigl([i,b][a,c],\ [a,i][c,b],\
+             \det(P_a,P_b,P_i)[a,b]\bigr).
+\end{equation}
+The first two forms kill $P_r$, and their restrictions to the span
+of $P_a,P_b$ are independent. The last is nonzero at $P_r$. Hence the
+map is invertible. Its first two entries send the three directions to
+$(1:0),(0:1),(1:1)$ in order. Divide by $V_i$ on the second group and
+by $U_i$ elsewhere, excluding the mark. These divisors are nonzero.
+After this normalization the first two coordinates agree across
+corresponding labels in the two charts. Adjoin the two heights to the
+common pair and add the centers $e_4,e_3$.
+
+To see why no freedom has been lost, pull the two coordinate maps back
+to the original four-dimensional vector space. Their first two forms
+induce isomorphisms on the common two-dimensional quotient. These
+isomorphisms agree projectively on three distinct directions, so differ
+by a nonzero scalar. Multiply the entire second map by the inverse
+of that scalar. The two height forms are independent when restricted
+to $\langle A,B\rangle$, since each vanishes at its own center and is
+nonzero at the other. The four resulting forms are therefore a basis
+of the dual space. The indicated divisions are just choices of row
+representatives in this basis.
+\end{proof}
+Representatives of corresponding groups may be chosen independently
+in the two charts. This permits the direction test to precede the
+permutations within groups. A reconstructed array is still subject to
+the no-three-collinear condition.
+
+\subsection{Matching all the directions}
+
+Use each of the twelve labels on each of the seventeen charts as the
+mark, giving 204 choices. Table~\ref{tab:shapes} records the resulting
+group sizes. No reduction by automorphisms is needed.
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Singletons & Pairs & Triples & Marks & Direction bijections per pair of marks\\
+\midrule
+1 & 5 & 0 & 122 & 120\\
+3 & 4 & 0 & 70 & 144\\
+5 & 3 & 0 & 7 & 720\\
+0 & 4 & 1 & 2 & 24\\
+2 & 3 & 1 & 2 & 12\\
+7 & 2 & 0 & 1 & 10,080\\
+\bottomrule
+\end{tabular}
+\caption{Group sizes at the mark. In each row the final column is the
+product of the factorials of the first three entries. A row with $n$
+marks contributes $\bin{n+1}{2}$ times this many trials.}
+\label{tab:shapes}
+\end{table}
+
+Use unordered pairs of marked charts, allowing the same one twice.
+When exactly one chart is free, put it first. Call the parameters
+$s,t$ and let $P(s),Q(t)$ be their equations, using zero for no
+equation. We can make a polynomial of degree $d$ monic by changing the
+variable to $u=Lt$, where $L$ is its leading coefficient, and using
+$L^{d-1}Q(u/L)$. Clear constant denominators in a homogeneous row with
+one common multiplier.
+
+Order the groups of the first chart starting with four different
+directions $a,b,c,d$. The ratio of a direction $i$ other than $b$ is
+\begin{equation}\label{eq:ratio}
+       R_i=\frac{V_i}{U_i}=\frac{[a,i][c,b]}{[i,b][a,c]} .
+\end{equation}
+The following property holds for each of the 204 marks, as checked by
+\file{recheck_pairs.py}. We can select the four directions so that
+$s=H(R_d(s))$ for an explicitly verified rational function $H$.
+For a free chart $R_d$ is a nonconstant fractional linear function
+after cancellation. For a finite chart of degree $k$ write $R_d=N/D$.
+Solve over $\mathbb Q$ for $h_j$ in
+\[
+     sD^{k-1}=\sum_{j=0}^{k-1}h_j N^jD^{k-1-j}\pmod {P(s)} .
+\]
+The check multiplies out this identity and verifies
+$\gcd(P,D)=1$. This gives $H(X)=\sum_j h_j X^j$. It works at all
+roots simultaneously, without an irreducibility assumption.
+
+For example, mark 0 in $\typ{18}{8302}$ and denote the parameter $y$
+in the worked case by $s$. In order, the groups are
+\[
+          (1,3),\quad(2,5),\quad(4,8),\quad(6,9),\quad(7,\mathrm a,\mathrm b).
+\]
+Use representatives $1,2,4$ for $a,b,c$. Formula~\eqref{eq:ratio} gives
+$R_6=1/(s-1)=s$ and $R_7=1/s=s-1$ since $s^2=s+1$. The fourth
+direction therefore fixes the parameter, and the fifth supplies a
+consistency check. The three labels in the last group still have to
+be matched individually.
+
+Try every size-preserving order in the second chart. Write $R'_i(t)$
+for the corresponding ratios and put
+\[
+         s=H(R'_d(t))=U(t)/V(t).
+\]
+Impose $Q(t)=0$, $P(U/V)=0$ and every comparison
+$R_i(U/V)=R'_i(t)$, including the one for $d$. The first three
+directions already agree. Clear denominators and take the gcd of
+the resulting equation polynomials, using $\gcd(0,0)=0$. A nonzero
+constant leaves no solutions. A nonconstant gcd gives a finite case.
+A zero gcd leaves the parameter free.
+
+For clarity, the excluded values are handled as follows. Keep a
+polynomial $B$ that must be nonzero. Its factors include $V$ and all
+required nonzero triple determinants of each chart with a free parameter after
+substitution and denominator clearing. Finite-chart nonvanishing was
+checked modulo the defining equation. All direction denominators in
+\eqref{eq:ratio} are products of nonvanishing determinants. The inverse
+of a nonconstant fractional linear map has no pole on the image of a
+finite admissible parameter. A common factor canceled from a homogeneous
+row or ratio cannot vanish at a genuine solution, since the uncanceled
+row or denominator there is nonzero. As a further check, on each group the
+implementation checks that all chosen divisors are coprime to the
+remaining finite equation or have all their roots among the excluded
+values of the free parameter.
+
+If $B$ is identically zero, discard the case. Otherwise replace any
+nonconstant equation by its square-free part $g$, then divide $g$ by
+$\gcd(g,B)$. Retain it if it has a real root. In the free case retain
+$B(t)\ne0$. Real-root counts use the signed Sturm remainder sequence
+at the two infinities. Integer pseudo-remainders are normalized by
+\emph{positive} factors when signs matter. None of these decisions uses
+a numerical tolerance.
+
+\subsection{Counting exactly four points}\label{sec:count}
+
+For every match try every permutation within each corresponding group.
+If three noncenter labels are collinear in both projections, they
+must lie in one group. Indeed their three space points span a plane,
+which would have to contain both centers. Conversely a triple in a
+single group is collinear in both projections. Check this equality
+of triple sets before constructing any remaining determinants.
+
+In the reconstructed array we need the set $Z$ of four-subsets with
+zero determinant. For a four-subset containing just one center, this
+is a triple test in its projection. With both centers it is a test
+for membership of the other two labels in the same group. For four
+noncenter labels, use \eqref{eq:norm} in both projections and expand
+the four-row determinant along its last column. One may clear divisors
+within a group by multiplying every row after normalization by the
+product of all its divisors in both charts. This product is nonzero
+at every admissible value. There are
+\[
+             \bin{11}{2}+2\bin{11}{3}+\bin{11}{4}=715
+\]
+tests in total.
+
+\begin{lemma}\label{lem:cells}
+For each match, finitely many sets $Z$ suffice. In the finite case
+work modulo the square-free equation $g$. In the free case use ordinary
+polynomials, excluding the zeros of $B$.
+\end{lemma}
+\begin{proof}
+Write $Z_0$ for the tests vanishing identically, with reduction modulo
+$g$ in the finite case. For each other test polynomial $p$, its possible
+zero set is given by
+\[
+     \gcd(g,p)\quad\text{or}\quad
+     \frac{\operatorname{sf}(p)}
+     {\gcd(\operatorname{sf}(p),B)}
+\]
+in the finite or free case respectively, where $\operatorname{sf}$
+denotes the square-free part. Ignore factors with no real root. Split
+the remaining polynomials by gcd into pairwise coprime square-free
+pieces. Specifically, when a new factor $p$ meets an existing piece $q$
+with $h=\gcd(p,q)$, attach both lists of tests to $h$, keep the old list
+on $q/h$, and continue with $p/h$, omitting constants. Inductively
+every real root has exactly its own list of extra zero tests. Distinct
+pieces have no common root. Check $Z_0$ with each such list added, and
+$Z_0$ alone on the remainder of the domain. In a finite case the
+remainder is tested by dividing $g$ by the product of the pieces.
+\end{proof}
+This step is needed even when the generic number is small. Additional
+zero determinants can create four-point planes or turn them into
+higher-multiplicity planes.
+
+For each triple $T$ count its extensions
+$e_Z(T)=\#\{Q\in Z:T\subset Q\}$. If $e_Z(T)=10$ for some $T$,
+the triple is collinear or the configuration is coplanar. Neither is
+possible here. A failure already on $Z_0$ persists on all specializations.
+Otherwise every triple spans a unique plane. Exactly one extension
+means that the plane contains exactly four points. Each such plane has
+four triples, so
+\begin{equation}\label{eq:score}
+             m=\tfrac14\#\{T:e_Z(T)=1\}.
+\end{equation}
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Direction tests & Count & Label and determinant tests & Count\\
+\midrule
+Orders tried & 1,288,548 & Label bijections & 98,916\\
+Finite matches & 2,471 & Incompatible triple sets & 78,431\\
+Free matches & 735 & Further dependent triples & 144\\
+ & & Finite cases counted & 17,071\\
+ & & Free generic cases & 3,270\\
+ & & Exceptional pieces & 62,727\\
+\bottomrule
+\end{tabular}
+\caption{Full computation with all 204 marks. Each finite case or
+exceptional piece may cover more than one real root. A free match may
+contribute many exceptional pieces for one label bijection.}
+\label{tab:replay}
+\end{table}
+
+\begin{proposition}\label{prop:pair}
+For degrees $(18,18),(18,19),(19,19)$ respectively, the maxima of
+\eqref{eq:score} in the computation are $53,51,53$. In particular every
+configuration in the second part of Theorem~\ref{thm:space} has at most
+53 four-point planes.
+\end{proposition}
+\begin{proof}
+The two levels in Table~\ref{tab:charts} supply all marked
+projections by Lemma~\ref{lem:charts}. The orders in
+Table~\ref{tab:shapes} cover all group correspondences. The calculation
+in Table~\ref{tab:replay} applies Lemmas~\ref{lem:glue}
+and~\ref{lem:cells} to every surviving order and every internal
+permutation, and evaluates~\eqref{eq:score}. The stated three maxima
+are the output of \file{recheck_pairs.py}.
+\end{proof}
+If there is at most one point of degree at least 18, then
+$4m=\sum_{P\in S}d(P)\le223$, so $m\le55$. Otherwise
+Proposition~\ref{prop:pair} gives $m\le53$. This proves the universal
+bounds of Theorems~\ref{thm:space} and~\ref{thm:main}. The construction
+in Section~\ref{sec:lower} attains 55 in both settings.
+
+\section{A distinction between space and the plane}\label{sec:sharp}
+
+The projection calculation used no special surface in space. We next
+give a spatial example with 53 planes, then use the quadric containing
+all lifted points to prove Theorem~\ref{thm:quadric}.
+
+\subsection{A sharp example in space}
+
+Take the following thirteen homogeneous rows, numbered from 0.
+\begin{equation}\label{eq:sharp53}
+\begin{array}{rrrr}
+ (0,1,0,-1)& (0,0,0,1)&(1,0,2,2)&(1,2,0,-2)\\
+ (1,2,-2,2)&(2,-1,2,2)&(1,-2,-2,2)&(1,0,1,1)\\
+ (0,2,-2,-1)&(2,2,-1,0)&(0,0,2,1)&(1,1,0,-2)\\
+ (1,-2,2,2)&&&
+\end{array}
+\end{equation}
+For every triple, count the zero determinants among its ten extensions.
+All 286 triples have fewer than ten, certifying no three collinear.
+There are 212 triples with exactly one extension. Of these, 57 contain
+label 1 and 57 contain label 12. Each plane on four points has four
+triples, three through a specified point on it. Thus $m=53$ and both
+degrees are 19. These integer checks are included in
+\file{compatWitness.lean}, along with a second example attaining 53
+with degrees 18 and 18. This completes Theorem~\ref{thm:space}.
+
+\subsection{A necessary quadratic form}
+
+All lifts in~\eqref{eq:lift} lie on $X^2+Y^2-ZW=0$. Its symmetric
+matrix has determinant $-1/4$. A nonsingular change of coordinates
+multiplies the determinant by the square of a nonzero determinant,
+and rescaling the equation multiplies it by a fourth power.
+Thus a necessary condition on a reconstructed array is that it lie
+on a quadratic form of \emph{negative} determinant.
+
+\begin{lemma}\label{lem:quad}
+No reconstructed case with more than 51 four-point planes meets this
+necessary condition.
+\end{lemma}
+\begin{proof}
+In the coordinates of Lemma~\ref{lem:glue}, a quadric through $e_3,e_4$
+has zero coefficients of $Z^2,W^2$. For each of the remaining eleven
+points evaluate the eight monomials
+\[
+            X^2,\quad XY,\quad XZ,\quad XW,\quad
+            Y^2,\quad YZ,\quad YW,\quad ZW.
+\]
+All cases of score above 51 occur at roots of nonconstant square-free
+polynomials $f$ in the calculation of Section~\ref{sec:count}. The
+counts are given in Table~\ref{tab:quadrics}. At each step of the
+following rank check, retain a new evaluation row if the enlarged
+array has a maximal minor coprime to $f$. In every case seven rows
+are obtained. Thus these rows have rank seven at every root of $f$.
+Their alternating vector of seven-row minors spans the kernel at each
+root. Any form through all the points must have coefficients proportional
+to this vector.
+
+Build the symmetric matrix of twice this form, using twice the diagonal
+coefficients on the diagonal and the mixed coefficients off the diagonal.
+Write $D$ for its determinant. The verifier checks that $\gcd(f,D)=1$
+and that $D$ is positive at \emph{every real root} of $f$. For the
+latter check, take the difference of sign variations at $-\infty$ and
+$+\infty$ for the signed remainder sequence starting with
+$f,\ f'D\bmod f$. This equals the sum of the signs of $D$ over the
+real roots of $f$. Indeed, at a root of an internal term its two
+neighbors have opposite signs.
+
+At a root $\alpha$ of $f$ the change
+from the first pair is $\operatorname{sgn}D(\alpha)$ since $f$ changes
+sign with slope $f'(\alpha)\ne0$. The last term is constant by
+coprimality. The sum agrees with the real-root count obtained with
+$D=1$. Hence no form of negative determinant exists.
+\end{proof}
+The program \file{quadric_filter.py} applies the test directly to each set of
+reconstructed rows. It only needs a rank bound on seven equations.
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Planes & $\deg f=1$ & $\deg f=2$ & $\deg f=3$ & Total\\
+\midrule
+52 &24 &0&0&24\\
+53 &285&105&21&411\\
+\bottomrule
+\end{tabular}
+\caption{Cases ruled out by the quadric test. Counts are before
+identification of equivalent reconstructions.}
+\label{tab:quadrics}
+\end{table}
+
+\subsection{A sharp example in the plane}
+
+Let $r=\sqrt3$ and $D=16r-25>0$. In Table~\ref{tab:example} a pair
+$(a,b)$ stands for $a+br$. Use the points
+\begin{equation}\label{eq:sharp51}
+           p_i=\left(\frac{X_i}{H_i},\,\frac{\sqrt D\,Y_i}{H_i}\right).
+\end{equation}
+For each row $H_i\ne0$ and $X_i^2+DY_i^2=H_iZ_i$.
+Consequently $(X_i,\sqrt D\,Y_i,Z_i,H_i)$ represents the lift.
+The common column factor $\sqrt D$ can be omitted in determinant tests.
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$i$ & $X_i$ & $Y_i$ & $H_i$ & $Z_i$ & Degree\\
+\midrule
+0 & $(5,-8)$ & $(-3,0)$ & $(2,-16)$ & $(-4,0)$ & 17\\
+1 & $(2,3)$ & $(7,4)$ & $(31,1)$ & $(9,5)$ & 16\\
+2 & $(3,-3)$ & $(-1,0)$ & $(-11,2)$ & $(-1,0)$ & 17\\
+3 & $(6,-3)$ & $(0,1)$ & $(-6,6)$ & $(2,0)$ & 16\\
+4 & $(7,-1)$ & $(-1,0)$ & $(2,9)$ & $(0,1)$ & 16\\
+5 & $(0,0)$ & $(2,1)$ & $(-2,7)$ & $(2,1)$ & 18\\
+6 & $(2,2)$ & $(2,1)$ & $(6,7)$ & $(2,1)$ & 16\\
+7 & $(9,-4)$ & $(0,1)$ & $(-9,15)$ & $(-1,1)$ & 16\\
+8 & $(19,-8)$ & $(-1,2)$ & $(2,6)$ & $(0,2)$ & 16\\
+9 & $(24,-5)$ & $(8,7)$ & $(16,26)$ & $(8,8)$ & 16\\
+10 & $(2,5)$ & $(6,3)$ & $(20,6)$ & $(8,4)$ & 16\\
+11 & $(0,0)$ & $(0,0)$ & $(1,0)$ & $(0,0)$ & 6\\
+12 & $(2,-1)$ & $(3,2)$ & $(-1,7)$ & $(5,3)$ & 18\\
+\bottomrule
+\end{tabular}
+\caption{An example with 51 four-point circles. The two points
+of degree 18 have labels 5 and 12.}
+\label{tab:example}
+\end{table}
+
+All 286 three-row minors of $(X,Y,H)$ are nonzero. Of the 715
+four-row minors of $(X,Y,H,Z)$, exactly 51 vanish and no two zero
+four-subsets share a triple. These checks use only pair addition and
+$(a,b)(c,d)=(ac+3bd,ad+bc)$. Hence the points are distinct, no three
+are collinear, and no counted circle has a fifth point. The degrees
+are displayed in the last column. After deletion of point 11 the
+45 remaining circles give the same four-subsets, up to relabeling,
+as the twelve-point example in \citet[post 93755]{forum}. The correspondence from A through
+L there is $4,8,7,6,5,10,12,9,3,2,0,1$ here.
+
+Together with Lemma~\ref{lem:quad} this proves
+Theorem~\ref{thm:quadric}. If only proper circles are counted in both
+the condition and the objective, the same sharp maximum of 51 follows.
+Adding four-point lines can only increase the degrees and the count,
+and the example already uses only circles.
+
+\section{Verification and scope}\label{sec:verify}
+
+\subsection{What to check}
+
+The three stages of the main computation use Python's standard library
+with assertions enabled. The data consist of three files of triples
+and three files of charts, including the empty chart file at level 20.
+From the source package root, the following commands prepare a
+fresh working directory and check the stages in dependency order.
+\begin{verbatim}
+python3 -B build.py stage --out ../circle-work
+cd ../circle-work/src
+python3 -B classify_verify.py
+python3 -B audit_replay.py
+python3 -B recheck_pairs.py
+\end{verbatim}
+The first verifier checks the counts in Table~\ref{tab:comb} independently
+of the search used to find the representatives. The second treats the
+listed coordinates as proposed answers to be verified starting from
+the triples. The third includes the quadratic-form test. It uses the
+polynomial arithmetic in \file{integer_poly.py}, with integer coefficients
+in increasing degree and exact fractions for the small linear systems.
+The examples are checked separately. None of the floating-point
+coordinates used to draw Figure~\ref{fig:ellipse} enters the proof.
+
+\subsection{A check that retains nonreal parameters}
+
+There is a shorter way to verify the upper bound 53 once the seventeen
+real projection types and their charts are known. In matching directions,
+keep \emph{all} nonconstant equations, omitting real-root tests. We may
+overcount at the final step, as follows.
+
+Let $\lambda$ be the number of groups of size two. The number of exact
+planes containing at least one of the two centers is
+$d(A)+d(B)-\lambda$. Discard any candidate four-subset avoiding the
+centers if a triple of its labels is collinear in either projection.
+Its plane would also contain a center. Among the remaining tests, let
+$Z_*$ consist of those identically zero on the parameter domain.
+Call a four-subset isolated in a family if it shares no triple with any
+other member. Only isolated members of $Z_*$ can count. Nor can any
+test sharing a triple with $Z_*$ contribute an additional plane.
+
+For the remaining tests take the nonconstant polynomials whose roots
+could supply additional zero determinants, as in Lemma~\ref{lem:cells}.
+Collect equal polynomials with weights $w_i$ and order them as
+$p_1,\ldots,p_k$ by degree and then lexicographically on the coefficient
+tuple in increasing degree. At a parameter giving any additional
+plane, take the first polynomial $p_i$ that vanishes. Every other one
+vanishing there must have a nonconstant gcd with $p_i$. This gives
+the upper bound
+\begin{align*}
+ m \ \le\ &d(A)+d(B)-\lambda
+       +\#\{Q\text{ isolated in }Z_*\}\\
+       &+\max_{1\le i\le k}
+       \sum_{\substack{j\ge i\\ \deg\gcd(p_i,p_j)>0}}w_j ,
+\end{align*}
+with maximum zero for an empty list. This allows pairs of polynomials
+to share different roots. It can only overestimate the number of
+simultaneous zeros.
+
+The check in \file{exactTestPairs.py} retains 4,979 finite and 735
+free direction matches, giving 179,172 label bijections. Of these,
+134,441 fail the common-triple test. On the remainder, the three upper
+bounds are again $53,51,53$. Simply adding all the $w_j$ would give
+$103,51,107$. This check shares the chart data and the direction
+routines with the main calculation, but avoids the real-root decisions
+during matching and the enumeration of specializations for the bound 53.
+
+\subsection{Other cross-checks}
+
+A second implementation in SageMath uses automorphisms of the listed
+triple systems to move each mark to an orbit representative. Every
+move preserves the family of exact lines, and Lemma~\ref{lem:charts}
+covers the resulting labeled configuration even if its parameter
+changes. All within-group permutations are still tried. The 113 marks
+give 302 direction matches and 8,740 label bijections. The computation
+rejects 6,913 of these by dependent triples and checks 1,727 discrete,
+100 generic and 1,759 exceptional cases. It finds the same three bounds.
+All 19 cases above 51 arise at exceptional parameter values in free
+families. Independently solving for the quadratic
+forms in all ten coefficients gives rank nine for each evaluation
+matrix, with positive determinant for its kernel form at every real
+embedding.
+
+A third check of the original planar upper bound uses only the
+seventeen lists of triples after the projection classification.
+It allows both choices for the extra line on $\typ{18}{8302}$. It
+enumerates necessary signs of the determinants in two projections and
+bounds the remaining planes by a packing problem. Here is the key
+additional constraint. For any five lifted rows let $c_i$ be their
+alternating four-row minors. For each $j$,
+\[
+             \sum_i c_i=0,\qquad
+             \sum_i c_i\lVert p_i-p_j\rVert^2=0 .
+\]
+Both follow from the cofactor relation among the five rows of
+\eqref{eq:lift}. Unless all minors vanish, there are at least two of
+each sign. For instance, a single positive term would give a negative
+sum in the second identity upon taking its index for $j$.
+
+The sign check leaves 51,664 matched pairs. For each pair the remaining
+candidate four-sets form a graph, with an edge between sets sharing
+a triple. A family of exact planes gives an independent set. The
+packing test rules out 56 for every pair. This is a separate check
+of the last part of the circle argument. It requires the projection
+classification and does not certify the stronger space bounds.
+
+\subsection{The formal proof}
+
+The Lean proof starts with the quantifiers of the circle problem.
+For $m\in\mathbb N$, let $E(m)$ mean that there are injectively
+indexed points $p_0,\ldots,p_{12}$ in $\R^2$ and $m$ distinct pairs
+$(o_j,r_j)$ in $\R^2\times\R_{>0}$ such that
+\[
+     \#\{i:\lVert p_i-o_j\rVert^2=r_j\}=4
+           \quad\text{for every } j.
+\]
+Here $r_j$ is a squared radius. The conclusion is that
+$\{m:E(m)\}$ has greatest element $55$. A finite family formulation
+also rules out an infinite family, since one could select 56 of its
+members. The core proof works over a linearly ordered field of
+characteristic zero, using the least-upper-bound property for the
+construction. The file \file{CirclesReal.lean} verifies this property
+for Mathlib's real numbers and identifies the recursive incidence
+count with the cardinality of a filtered finite set.
+In \file{CirclesLoci.lean} we prove the equivalent statement for
+unordered sets. It counts every eligible circumference as a subset
+of the plane. The four axis extrema of a positive-radius circle
+recover its center and radius, so different parameter pairs cannot
+describe the same subset.
+
+For the construction the core proof finds a root $0<c<1$ of
+\[
+     64c^6+32c^5-80c^4-32c^3+24c^2+6c-1=0 .
+\]
+Taking $s>0$ with $c^2+s^2=1$, the unit $c+\mathrm i s$ has order
+13. Write $(c+\mathrm i s)^j=u_j+\mathrm i v_j$. The points
+$(2(u_j^2-v_j^2),8u_jv_j)$ are a rescaling and relabeling
+of~\eqref{eq:ellipse}. Lean checks the 55 distinct circles, including
+the exact set of labels on each.
+
+The upper bound includes the proof of coverage. Lean checks the
+enumeration of triple systems, the exclusions and the retained
+charts. To keep the verification small it uses the 113 marked
+orbit representatives and orders the two centers before matching.
+There are 10 free and 103 discrete marked charts. For two discrete
+charts a useful preliminary test is the symmetric invariant of
+four distinct directions with cross-ratio $n/d$,
+\[
+                J=\frac{(n^2-nd+d^2)^3}{(nd(n-d))^2}.
+\]
+Exchanging two directions replaces the cross-ratio by one of its
+six transforms, leaving $J$ unchanged. The checker assigns each
+quadruple a label, with a proof that equal values of $J$ receive
+equal labels. Equality of all corresponding labels leaves just 213
+of 330,948 orders. Checking the ordered cross-ratios leaves 160.
+For a free and a discrete chart the corresponding counts are
+59,592 and 85. For two free charts they are 3,960 and 111.
+These tests can keep matches with nonreal parameters, which explains
+why their total differs from the SageMath count.
+
+The 356 matches give 10,468 label bijections. Rejecting 8,083 by
+common collinear triples leaves 2,285 cases with a finite parameter
+set and 100 with a free parameter. An implication suffices for the
+remaining determinants. Whenever an actual four-subset is coplanar,
+its reduced polynomial must vanish. One may therefore clear factors
+in the direction that multiplies the determinant, even if a multiplier
+can vanish. A spurious zero must never be used to disqualify a true
+four-point plane.
+
+The fixed cases admit a small integer test. Each has a parameter
+$t$ satisfying a monic integral equation $g(t)=0$. For a candidate
+four-set let $z(T)$ be the determinant of the reduced rows, with
+integer coefficients. For that parameter equation the checker
+verifies, coefficient by coefficient, a congruence
+\[
+           g(T) \equiv \prod_{a\in A}(T-a)\pmod p
+\]
+with $p>1$ and a list $A$ of integers, allowing repetitions.
+If $z(t)=0$, then $z(a)$ is divisible by $t-a$ in $\Z[t]$.
+Consequently $\prod_{a\in A} z(a)\in p\Z[t]$. This product is an
+integer. If it were coprime to $p$, B\'ezout's identity would give
+$1/p\in\Z[t]$, impossible since every element of $\Z[t]$ is integral
+over $\Z$. Thus a single gcd can exclude a candidate. The argument
+requires neither primality of $p$ nor irreducibility of $g$.
+
+For each surviving bijection, group the possible additional four-sets
+so that at most one per group can count. Two sets sharing a triple
+are incompatible. In a free family, an elimination certificate can
+also show that two polynomials have no common admissible root.
+The number of groups plus $d(A)+d(B)-\lambda$ is at most
+51 in the 2,285 fixed cases and at most 53 overall.
+This argument avoids partitioning the entire parameter line and
+does not assume that a proposed list of zero patterns is exhaustive.
+
+The main proof uses Lean 4.36.0. The 45 blocks in
+\file{sourcesModKernel.lean} cover the fixed cases. The other 100
+cases use polynomial certificates. In \file{CirclesProof.lean},
+the theorem \file{Circles.Proof.answer} combines the lower and
+upper bounds without a table hypothesis. The projective result and
+the two-center bound are \file{Circles.Proof.space} and
+\file{Circles.Proof.pair53}. The real specialization is in
+\file{CirclesRealProof.lean}. The final theorem in
+\file{CirclesLociProof.lean} counts the full set of circumferences
+for each thirteen-point configuration. The file
+\file{CirclesAndLines.lean} gives the extension to the combined
+count of circles and lines. In real projective space,
+\file{CirclesProjectiveProof.lean} works with homogeneous coordinates
+modulo scaling. The file \file{CirclesProjectiveAudit.lean} also counts
+planes as sets of points. The axiom reports for these conclusions
+list only propositional extensionality, classical choice and quotient
+soundness. All finite tests on this path use kernel reduction.
+A fresh core replay uses \texttt{python3 -B build.py kernel}.
+The package instructions give the additional Mathlib dependencies
+and the \texttt{loci} command for the real specialization.
+
+An optional faster proof in \file{CirclesProofFast.lean} delegates
+186 finite checks to Lean's native compiler. Theorem~\ref{thm:quadric}
+uses the separate exact calculation in Section~\ref{sec:sharp}. The
+exclusion of more than 51 circles under its additional hypothesis
+has not been fully formalized. We make no assertion that
+every maximizer is projectively equivalent to the ellipse example.
+
+\paragraph{Acknowledgments and disclosure.}
+A reader's question prompted the examples of repeated labels in
+Section~\ref{sec:lower}. OpenAI Codex agents developed the arguments,
+wrote the programs and Lean proofs, and prepared this manuscript.
+Additional GPT-6.3 Astra runs explored alternative arguments and
+cross-checks. The computations have not undergone independent
+peer review.
+
+The original text and figure are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The accompanying original code and Lean sources use the MIT license.
+
+
+\begin{thebibliography}{10}
+
+\bibitem[Bokowski and Pokora(2018)]{bokowski}
+J.~Bokowski and P.~Pokora.
+\href{https://doi.org/10.1007/s10998-017-0224-x}{On the Sylvester--Gallai and the orchard problem for pseudoline arrangements}.
+\emph{Periodica Mathematica Hungarica}, 77, 164--174, 2018.
+\href{https://arxiv.org/pdf/1607.05864v4\#page=7}{Preprint, Sections 3--4}.
+
+\bibitem[Burr et~al.(1974)Burr, Gr\"unbaum, and Sloane]{bgs}
+S.~A. Burr, B.~Gr\"unbaum, and N.~J.~A. Sloane.
+\href{https://doi.org/10.1007/BF00147569}{The orchard problem}.
+\emph{Geometriae Dedicata}, 2, 397--424, 1974.
+\href{https://neilsloane.com/doc/Me34.pdf\#page=16}{Theorem 7}
+and \href{https://neilsloane.com/doc/Me34.pdf\#page=26}{note added in proof, item (2)}.
+
+\bibitem[emathgroup(2022)]{archive}
+emathgroup.
+\href{https://github.com/emathgroup/selectedTopics/blob/9a13e1ff94a6dc3ff6f7567c047f6f1aa9d927e2/content/attached/files/scfgd.cpp}{Circle search program}
+and \href{https://github.com/emathgroup/selectedTopics/blob/9a13e1ff94a6dc3ff6f7567c047f6f1aa9d927e2/content/attached/files/data.tgz}{configuration archive}.
+\emph{Selected Topics}, materials accompanying the 2022 discussion,
+revision \file{9a13e1ff94a6}.
+
+\bibitem[Kamenetsky(2020)]{oeis}
+D.~Kamenetsky.
+\href{https://oeis.org/A337747}{A337747, maximum number of 4-point
+circles passing through $n$ points on a plane}.
+\emph{The On-Line Encyclopedia of Integer Sequences}, 2020.
+See also the comment of Z.~H. Du, December 15, 2022.
+
+\bibitem[K\"uhne et~al.(2024)K\"uhne, Szemberg, and Tutaj-Gasi\'nska]{kuhne}
+L.~K\"uhne, T.~Szemberg, and H.~Tutaj-Gasi\'nska.
+\href{https://doi.org/10.1007/s12215-024-01047-x}{Line arrangements with many triple points}.
+\emph{Rendiconti del Circolo Matematico di Palermo, Series 2},
+73, 2501--2512, 2024.
+\href{https://arxiv.org/pdf/2401.14766\#page=7}{Preprint, Section 4}.
+
+\bibitem[LeftToSolve(2026)]{lts}
+LeftToSolve.
+\href{https://lefttosolve.com/p/maximum-four-point-circles-in-the-plane}{The value $a(13)$ for four-point circles in the plane}.
+Problem proposed by rpinho.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/b891f2f1385b4fc77c51097f55449ee48f386d85/content/proposals/maximum-four-point-circles-in-the-plane.json}{Archived statement}, accessed December 29, 2026.
+
+\bibitem[Lin et~al.(2018)Lin, Makhul, Nassajian Mojarrad, Schicho, Swanepoel, and de Zeeuw]{lin}
+A.~Lin, M.~Makhul, H.~Nassajian Mojarrad, J.~Schicho, K.~Swanepoel,
+and F.~de Zeeuw.
+\href{https://doi.org/10.1007/s00454-017-9885-8}{On sets defining few ordinary circles}.
+\emph{Discrete \& Computational Geometry}, 59, 59--87, 2018.
+We cite the \href{https://arxiv.org/pdf/1607.06597v4}{corrected preprint},
+particularly \href{https://arxiv.org/pdf/1607.06597v4\#page=13}{Section 4.1}.
+
+\bibitem[Lin and Swanepoel(2019)]{space}
+A.~Lin and K.~Swanepoel.
+\href{https://doi.org/10.1112/jlms.12251}{Ordinary planes, coplanar quadruples, and space quartics}.
+\emph{Journal of the London Mathematical Society}, 100, 937--956, 2019.
+\href{https://arxiv.org/pdf/1808.10847v3\#page=3}{Preprint, Corollary 1.3}.
+
+\bibitem[mathe et~al.(2022)]{forum}
+mathe and other contributors.
+\href{https://bbs.emath.ac.cn/forum.php?mod=viewthread\&tid=18664\&page=1}{Maximum number of five-point circles}
+(in Chinese). \emph{emath forum}, thread 18664, 2022.
+See the discussion of four-point circles in posts
+\href{https://bbs.emath.ac.cn/forum.php?mod=viewthread\&tid=18664\&page=2\#pid93655}{93655},
+\href{https://bbs.emath.ac.cn/forum.php?mod=viewthread\&tid=18664\&page=3\#pid93727}{93727},
+\href{https://bbs.emath.ac.cn/forum.php?mod=viewthread\&tid=18664\&page=3\#pid93755}{93755}
+and \href{https://bbs.emath.ac.cn/forum.php?mod=viewthread\&tid=18664\&page=5\#pid93903}{93903}.
+
+\bibitem[Stachel(2006)]{stachel}
+H.~Stachel.
+\href{https://www.geometrie.tuwien.ac.at/stachel/j10h2stac.pdf}{Descriptive geometry meets computer vision---the geometry of two images}.
+\emph{Journal for Geometry and Graphics}, 10, 137--153, 2006.
+
+\end{thebibliography}
+
+\end{document}

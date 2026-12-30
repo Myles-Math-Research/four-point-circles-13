@@ -1,0 +1,25 @@
+% Vector diagram in the same coordinate scale on both sides.
+\begin{tikzpicture}[x=1.18cm,y=1.18cm,>=stealth]
+\definecolor{ink}{RGB}{37,59,79}
+\definecolor{rust}{RGB}{162,58,26}
+\draw[ink!70, line width=.6pt] (-3,0) circle[radius=1.18cm];
+\draw[ink!70, line width=.6pt] (3,0) ellipse[x radius=1.18cm, y radius=2.36cm];
+\draw[rust,line width=.95pt] (2.7945821,0) circle[radius=1.6910995cm];
+\draw[ink,->] (-1.15,0)--(1.15,0) node[pos=.5,above=2pt] {\small $(x,y)\mapsto(x,2y)$};
+\foreach \i in {0,...,12}{
+  \pgfmathsetmacro{\u}{cos(360*\i/13)}
+  \pgfmathsetmacro{\v}{sin(360*\i/13)}
+  \fill[ink] ({-3+\u},\v) circle[radius=1.7pt];
+  \fill[ink] ({3+\u},{2*\v}) circle[radius=1.7pt];
+}
+\foreach \i in {1,5,8,12}{
+  \pgfmathsetmacro{\u}{cos(360*\i/13)}
+  \pgfmathsetmacro{\v}{sin(360*\i/13)}
+  \filldraw[fill=rust,draw=white,line width=.6pt] ({-3+\u},\v) circle[radius=2.9pt];
+  \filldraw[fill=rust,draw=white,line width=.6pt] ({3+\u},{2*\v}) circle[radius=2.9pt];
+  \node[rust] at ({-3+1.36*\u},{1.36*\v}) {\footnotesize $\i$};
+  \node[rust] at ({3+1.4*\u},{2.3*\v}) {\footnotesize $\i$};
+}
+\node[ink] at (-1.73,0) {\footnotesize $0$};
+\node[ink] at (4.52,0) {\footnotesize $0$};
+\end{tikzpicture}

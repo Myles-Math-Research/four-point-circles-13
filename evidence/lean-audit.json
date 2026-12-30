@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "problem": "maximum-four-point-circles-in-the-plane",
+  "result": {
+    "maximum": 55,
+    "points": 13,
+    "points_per_circle": 4,
+    "requirement": "Distinct real planar points, with exactly four of them on each counted circle."
+  },
+  "generated_at_utc": "2026-12-30T10:42:26.588945Z",
+  "provenance": {
+    "kind": "Local replay records, cross-checked offline.",
+    "timing": "Generation time dates this summary. File times are local filesystem modification times expressed in UTC. Neither provides independent timestamping or establishes priority.",
+    "method": "Rechecked archived file hashes, imports, ordered build records, and all 901 local object and compiler log digests. Compared both sets of axiom reports. No new Lean invocation during this review.",
+    "limits": "This report covers the Lean 4.36.0 kernel profile and seven subsequent adapter modules. It excludes the alternative fast proof and any external submission checks.",
+    "local_artifacts": "File labels are local references. Raw logs and binaries are unnecessary for a fresh source replay. The archive hash identifies the historical snapshot before repackaging."
+  },
+  "toolchain": {
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "local_module_build_flags": [
+      "-j1"
+    ],
+    "external_mathlib_for_adapters": {
+      "recorded_version": "v4.36.0",
+      "recorded_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "evidence": "Version from the cache provenance record. The compiled cache had no source Git metadata to verify the commit independently. The adapter log records these four direct object hashes.",
+      "direct_olean_sha256": {
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic": "6986ad382da2352fdcf72c581b569341d822ee395f0f68a5d9693354258f9308",
+        "Mathlib.Data.Fintype.Fin": "3f1eb1db54ed40afb0ba451baf4f16e94e813c604b00c6b4925f568ccba962af",
+        "Mathlib.Algebra.BigOperators.Fin": "de36820757af309e8fb53e397b3d6df6b69bf1608f57537e828cf1859f5f96a4",
+        "Mathlib.Data.Fintype.EquivFin": "706709a7c74d6854350cec003b9ab008ab5df46c8c86ef02b040d29f38340c61"
+      }
+    }
+  },
+  "archived_inputs": {
+    "archive": "four-point-all.zip",
+    "indexed_files_verified": 1108,
+    "kernel_profile": "K",
+    "kernel_source_bytes": 13159875,
+    "kernel_source_manifest_sha256": "e8774b9fa2e7a160e5532664c04d7611c506b0d5e7d7e6ecc74594007df7f0a4",
+    "manifest_recipe": "Sort the 901 module names lexicographically. Concatenate UTF-8 lines with the lowercase file SHA-256, two spaces, src/<module>.lean and one LF, including the final LF.",
+    "selected_file_sha256": {
+      "FILES.json": "45a6496efa749ff23ea4aef90e0e817cbdb5e5fef7f07bdd859fb7840a3cacfe",
+      "build.py": "42dc3bd01f927ee6257081551b541a98806163ef57fa0b329c20bbe97beb575a",
+      "src/Rebuild.py": "03f3f6a28777fc3cc70492cb8acc93f0951320fe0e0794b71401365811edd128",
+      "src/CirclesTrust.py": "ab39469be3f5c875aae7dd6923909c3e5c365135e362cb1ff533b89e508bb37d",
+      "src/CirclesReplay.py": "cd76d0bf6ae41c58c9bdf1dd4d392ac9a1ed59fd8b462400bf025dfd9387d958",
+      "src/CirclesProof.lean": "2ac57e2c497bf0fa681ba5c4393522deb1c169a129ac7797d933b3e7ff323770",
+      "real/CirclesReal.lean": "80e03a613128d5ee44546bb27815b8fac4d3515057a731310eaf01291b4bab7b",
+      "real/CirclesRealProof.lean": "a981113d71528c933aade2e20595f52d86d4944c424b1cf1b19c2b2ee4439da0",
+      "real/CirclesLoci.lean": "08fa2145c2349b0bcf1bd0b47116dfc1f1bbef35cb48210474fd7ab22c73a94a",
+      "real/CirclesLociProof.lean": "94ea3f7b9e654b8705d312c256400e4f15a51f248d22445899af4735bf74fd8a",
+      "real/CirclesAndLines.lean": "f49030df1f15ce05bbb07ef51088f19ffc0041b8c00997c1f22c9a591cffd5ac",
+      "real/CirclesProjectiveProof.lean": "c036b569358dc0613081b4943038ad8269d0aa7b70784d6dc83f85d0e6ac911c",
+      "real/CirclesProjectiveAudit.lean": "94162e690743ed1077dc64e27e3e6893ba9fd0eec55829a5721755c580888a38"
+    }
+  },
+  "statement_cross_check": {
+    "reference": "Local proposed statement, used only for comparison.",
+    "statement_sha256": "81626cb784ba75b153d5c8df9233cb25131df602b9e7441995d787239eec50a9",
+    "git_blob_sha1": "6103b5a21dad506a1b101fbbe7548433885defcf",
+    "declaration_prefix": "theorem main : IsGreatest {m : ℕ | Attainable m} 55 :=",
+    "attainable_definition_sha256": "761e241654691c9bd65d5cb7f471e09bc9a426ff01538202236b2eee440a6b11",
+    "checked": "The theorem prefix occurs verbatim in CirclesRealProof.lean. The Attainable definition matches CirclesReal.lean byte for byte from def Attainable up to the first blank line, excluding the terminating line feeds."
+  },
+  "kernel": {
+    "entry_module": "CirclesProof",
+    "answer_type": "@Circles.Proof.answer : ∀ {K : Type} [inst : Lean.Grind.Field K] [inst_1 : LE K] [inst_2 : LT K] [inst_3 : Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] [Lean.Grind.IsCharP K 0], Circles.Ellipse.Complete K → Circles.Main.Solution K 55",
+    "local_modules": 901,
+    "build_steps": [
+      {
+        "log": "cleanA.log",
+        "roots": [
+          "auditCoverageKernel",
+          "TwoCentersKernel",
+          "CirclesSpace",
+          "exactReduced",
+          "exactFF"
+        ],
+        "fresh": 651,
+        "previously_checked": 0,
+        "reported_seconds": 10049.9
+      },
+      {
+        "log": "cleanB.log",
+        "roots": [
+          "CirclesProof"
+        ],
+        "fresh": 250,
+        "previously_checked": 651,
+        "reported_seconds": 12603.3
+      }
+    ],
+    "sum_of_module_seconds": 18135.54,
+    "root_record_key_sha256": "406d87b32338c1b8b612963a6e15d036ee083827e978280d1f879209512620d8",
+    "record_key_recipe": "For each module in import order, hash the UTF-8 encoding of Python json.dumps([lean_version_string, module_name, source_sha256, local_dependency_keys_in_import_order]) with default separators.",
+    "summary": {
+      "local_constants": 59405,
+      "theorem_declarations": 36192,
+      "local_axioms": 0,
+      "unsafe_definitions": 3,
+      "placeholders": 0,
+      "unsafe_references_from_safe_declarations": 0,
+      "opaque_declarations": 0
+    },
+    "constructor_index_helpers": {
+      "searchCases": "Circles.Space.Retained.Model.ctorIdx._impl",
+      "audit": "Audit.Step.ctorIdx._impl",
+      "auditScreen": "Audit.Screen.Proof.ctorIdx._impl"
+    },
+    "helper_check": "Each compiler-generated unsafe body refers only to its inductive parent and getObjTagNat.",
+    "direct_core_dependencies": 1280,
+    "core_dependency_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "permitted_native_axiom_names": 0,
+    "endpoint_audit_count": 44,
+    "extra_endpoint_axioms": 0,
+    "endpoint_method": "Matched #print axioms with Lean.collectAxioms for the 44 selected declarations. Counts of theorem declarations come from the separate full local object scan.",
+    "endpoint_groups": [
+      {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "declarations": [
+          "Audit.Screen.coverage",
+          "Circles.Ellipse.Audit.accepted",
+          "Circles.FreeFree.complete",
+          "Circles.General.Paired.same_pencil",
+          "Circles.General.paired_of_56",
+          "Circles.Kernel.interval61",
+          "Circles.Kernel.solution_of_coverage",
+          "Circles.Kernel.upper61",
+          "Circles.Ledger.pair_bound",
+          "Circles.Main.interval61_of_cover",
+          "Circles.Main.interval65",
+          "Circles.Main.solution_of_pair",
+          "Circles.Masks.listed_bound",
+          "Circles.Masks.plane_bound",
+          "Circles.Proof.answer",
+          "Circles.Proof.pair53",
+          "Circles.Proof.residual",
+          "Circles.Proof.space",
+          "Circles.Proof.upper",
+          "Circles.Ratios.valid_pivots",
+          "Circles.Reduction.compatible",
+          "Circles.Reduction.solution",
+          "Circles.Space.Buckets.Pack.verifiedFreeKernel",
+          "Circles.Space.Coarse.verifiedKernel",
+          "Circles.Space.Retained.FD.coverage",
+          "Circles.Space.Retained.KDD.branch",
+          "Circles.Space.Retained.MatchRow.same_sigma",
+          "Circles.Space.Retained.Sync.enumeration_size",
+          "Circles.Space.Retained.Sync.finish",
+          "Circles.Space.Retained.Sync.inclusion",
+          "Circles.Space.Retained.Sync.removed_size",
+          "Circles.Space.Retained.Twins.Pairing.agree_of_ids",
+          "Circles.Space.Retained.Twins.Pairing.forced",
+          "Circles.Space.Retained.Twins.Pairing.reverse",
+          "Circles.Space.Retained.solution_of_branches",
+          "Circles.Space.normalized_pair",
+          "Circles.Space.spatial_max",
+          "Circles.Space.spatial_upper",
+          "Circles.Space.valence_le",
+          "Circles.TwoCenters.Kernel.reduced_table",
+          "Circles.TwoCenters.Kernel.remainder",
+          "Circles.TwoCenters.original_replay",
+          "Classify.Twenty.Kernel.covers20"
+        ]
+      },
+      {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "declarations": [
+          "Circles.Ledger.of_model"
+        ]
+      }
+    ],
+    "type_control_pairs": 3,
+    "rejected_controls": [
+      "Replacing the sharp bound by an upper bound of 61.",
+      "Replacing universal coverage by one hit.",
+      "Using the answer at 55 for a target of 54."
+    ]
+  },
+  "adapters": {
+    "modules_in_order": [
+      "CirclesReal",
+      "CirclesRealProof",
+      "CirclesLoci",
+      "CirclesLociProof",
+      "CirclesAndLines",
+      "CirclesProjectiveProof",
+      "CirclesProjectiveAudit"
+    ],
+    "fresh_imports": [
+      "CirclesAndLines",
+      "CirclesProjectiveAudit"
+    ],
+    "endpoint_count": 6,
+    "axioms_per_endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targets_by_declaration": {
+      "OMA.S_maximum_four_point_circles_in_the_plane.main": "IsGreatest {m : ℕ | OMA.S_maximum_four_point_circles_in_the_plane.Attainable m} 55",
+      "OMA.S_maximum_four_point_circles_in_the_plane.spatial": "Circles.Space.SpatialMaximum ℝ 55",
+      "CircleSets.exactMaximum": "CircleSets.ExactGeometricMaximum 55",
+      "CircleAndLineSets.exactMaximum": "CircleAndLineSets.Maximum 55",
+      "Circles.RealProjective.answer": "IsGreatest {m : ℕ | Circles.RealProjective.Attainable m} 55",
+      "Circles.RealProjective.answer_sets": "IsGreatest {m : ℕ | Circles.RealProjective.Loci m} 55"
+    },
+    "type_controls": {
+      "accepted_at_55": 6,
+      "type_mismatches_at_56": 6
+    },
+    "scope": "Separate typed imports of six final statements. The local 901-module object counts exclude Mathlib and all adapters."
+  },
+  "replay_from_archived_sources": [
+    "python3 -B build.py check",
+    "python3 -B build.py kernel --out ../new-kernel-artifacts",
+    "python3 -B build.py loci --kernel-dir ../new-kernel-artifacts --mathlib-path \"$MATHLIB_PATH\" --out ../new-geometry"
+  ],
+  "local_artifact_digests": {
+    "four-point-all.zip": {
+      "sha256": "f559163c8c62c5dd50876bafd7eb12e0f1c595f5a7d6140dc01bdda5562cc81c",
+      "bytes": 5455367,
+      "mtime_utc": "2026-12-29T08:25:43.740929Z"
+    },
+    "cleanA.log": {
+      "sha256": "3ad09bfbec375f7990449a456b29c960a59800c359d32356feb6b6fa568ecb4a",
+      "bytes": 68044,
+      "mtime_utc": "2026-12-29T08:41:08.760052Z"
+    },
+    "cleanB.log": {
+      "sha256": "3d0dbcd358628b0225efacabf1bcc180d0e1791744e1728aed1f3d1b42e3db57",
+      "bytes": 73353,
+      "mtime_utc": "2026-12-29T12:12:48.478176Z"
+    },
+    "records.json": {
+      "sha256": "3480d32ce87b9e4fbc10c94c2ff042ea4c870602d6d823631645412b30a567bb",
+      "bytes": 322869,
+      "mtime_utc": "2026-12-29T12:11:28.645610Z"
+    },
+    "CirclesProof.olean": {
+      "sha256": "1c9b0794db7829fd6b06dbe881ed70bfc6bc5cd0505d7ff1a5d3a737bb88db32",
+      "bytes": 31768,
+      "mtime_utc": "2026-12-29T12:11:27.725760Z"
+    },
+    "CirclesProof.log": {
+      "sha256": "0b3ecb5bd1c35f8ea7bee3d38b1b94b84114a703da262ae1a1cc8291240b68d2",
+      "bytes": 677,
+      "mtime_utc": "2026-12-29T12:11:28.610059Z"
+    },
+    "final-real436.log": {
+      "sha256": "f7e120495250e19ee3bab97df20324f2d267cffd80acf4600abb8f3ad072c669",
+      "bytes": 5654,
+      "mtime_utc": "2026-12-29T12:16:06.573781Z"
+    },
+    "endpoint.log": {
+      "sha256": "3bf29f2f12b710807d483071e5bcb43d05e8a16dae46b2e46d8363125f3f6350",
+      "bytes": 404,
+      "mtime_utc": "2026-12-29T12:15:18.061309Z"
+    },
+    "projective.log": {
+      "sha256": "32aa8283299c2ae3269118088b6f5df178e12c7b1d9f408a69db100a6753599c",
+      "bytes": 187,
+      "mtime_utc": "2026-12-29T12:16:06.569258Z"
+    },
+    "control43601.log": {
+      "sha256": "e650e9bfb5438911d165d64dfc8ba389ca3be482616e261ba8876c9c441fdfe1",
+      "bytes": 306,
+      "mtime_utc": "2026-12-29T12:17:11.208158Z"
+    },
+    "kernel-evidence.json": {
+      "sha256": "237aec5d0a337cd7caec339909debdc12d8cc55d99eac1234bbd2be158d51011",
+      "bytes": 2242,
+      "mtime_utc": "2026-12-29T12:16:32.689080Z"
+    },
+    "adapter-controls.json": {
+      "sha256": "9edb298eb6905669d1da425b27eb1a5a9a3025be56b527649c6400815ec71432",
+      "bytes": 2379,
+      "mtime_utc": "2026-12-29T12:17:11.176836Z"
+    }
+  }
+}

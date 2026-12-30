@@ -1,0 +1,744 @@
+{
+  "problem": "maximum-four-point-circles-in-the-plane",
+  "lean": "4.33.1",
+  "files": [
+    {
+      "path": "statements/maximum-four-point-circles-in-the-plane.lean",
+      "bytes": 1332,
+      "sha256": "81626cb784ba75b153d5c8df9233cb25131df602b9e7441995d787239eec50a9",
+      "parent": null,
+      "lineage_sha256": "ad108713b1c9e1d3f0546cf2f9392804715856ca43fb3f9d84ab24332023e621",
+      "group": "public",
+      "local_snapshot": "template"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.lean",
+      "bytes": 10441,
+      "sha256": "a1444b40adb142abfdc184db1c6ce7833fe78b3dc1191dfd5c3cb41eb03ddab1",
+      "parent": "statements/maximum-four-point-circles-in-the-plane.lean",
+      "lineage_sha256": "7f581910e2f281eda555dbea0efddf8719fea3311ebe1706f1e66f31a488de9c",
+      "group": "public",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.lean",
+      "bytes": 21387,
+      "sha256": "7769b6385864958ba12cf6e7e056f828304bdcef5ad8f591b13561755c3af6e4",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.lean",
+      "lineage_sha256": "0b6947acc96d890602ad3ad3c46dece9878edd353317675bd814e08992f40ca0",
+      "group": "public",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.lean",
+      "bytes": 9922,
+      "sha256": "d208bb4c50d469e6fb41306e4c13a71a9a3973938d7775368bbdcada72bc9449",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.lean",
+      "lineage_sha256": "596a24559508078f80f149409147b73e2b3ca148c4e7066cc7368ddd9ad5bd1f",
+      "group": "public",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.lean",
+      "bytes": 9844,
+      "sha256": "dcdb108af918bc322755760e4c319286ce3549a322caefdb775b306cea3c9c39",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.lean",
+      "lineage_sha256": "09b2feec4d6cddc8f68ab8ef84777973c5670da17abc6cd58c2927ab13c2bd57",
+      "group": "public",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.lean",
+      "bytes": 9991,
+      "sha256": "cd3717429f84b5e960e2ec8e95190c619fda855a942e155eb8e88ada1e211c64",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.lean",
+      "lineage_sha256": "44bf2f52c4e5f41a43964351ea451c9af546d82e4170687819c025f93b509b97",
+      "group": "public",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H1.R1.lean",
+      "bytes": 7214,
+      "sha256": "1cafbf45d97aa5f55edf90c48d43a433c22f024db19e39f2654edc0eced0bdc0",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.lean",
+      "lineage_sha256": "3a972d12c5c1d9816d638d25c710b26f8639ca4b343ea96738d678db05c46dd5",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H2.R1.lean",
+      "bytes": 13233,
+      "sha256": "bd5cffc0f0672f6e0e39a0ee0dcd4361d61414b601fe23511bc84eb0f6cb8caa",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.lean",
+      "lineage_sha256": "6ee548e05e10a39ceca8afa06407f902cd2e2ec585f884708c178c091ee64def",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H3.R1.lean",
+      "bytes": 41840,
+      "sha256": "c8757239214d393f0c2a31a5142c63dd1a5979cecb4d3a7c354ca57978c0f441",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.lean",
+      "lineage_sha256": "dca82991fb8e4a3da3469e0ce3d464f285d587b99ce345b4d041a8143edf4783",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H4.R1.lean",
+      "bytes": 7168,
+      "sha256": "42f3f4d312d7b72b01c7cc8fc9fd95ccad21539f66324769a769823595b68edc",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.lean",
+      "lineage_sha256": "e7e3d03b063255d58b7ad70868d6861223e5da4fd50d20a86ddd612575ac07f4",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H1.R1.lean",
+      "bytes": 9739,
+      "sha256": "0bf881beb2db87dfa4a4e4b3314f30ac955094fae2adedb2fa831108b314c73c",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.lean",
+      "lineage_sha256": "4f6f7c490843958982130fd8c03c51c341e03bfab510d12c1546bde46a950a7b",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H2.R1.lean",
+      "bytes": 9737,
+      "sha256": "197301cef4b83c5fce56488dba32db70f2f1604101f250266b9d40086537dda1",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.lean",
+      "lineage_sha256": "f2e7d8b4a43c0dda162ee52a0c38a157cbcf7e8046028a3941d32794df687ef6",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H3.R1.lean",
+      "bytes": 9774,
+      "sha256": "0fb118ae744e17cfe9c3822bf9de66d20ee4dcffd4d1ec3ab2ad2250e4890257",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.lean",
+      "lineage_sha256": "55b47fe79c29699e7263fa9d676b168a4509a6e9c7f993445551466229c533cb",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H4.R1.lean",
+      "bytes": 9794,
+      "sha256": "8f7abd03aa1584a84a1519dfaa7e1b6f991034f29d590e219d11f11ff12b80da",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.lean",
+      "lineage_sha256": "b847b52c025e19e76317159fa9ade97e5bb3bd5f669083b3ea6bd36f15de7a3b",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H1.R1.lean",
+      "bytes": 9782,
+      "sha256": "7cf3194b3b0215eec37bd29a7fa2ca6a78d16d51bca5eaec3c36fc3c9e92a77b",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.lean",
+      "lineage_sha256": "d3bcb26869bef202858d79c545032a29699eb60b22644f31c9dd8a419e72e2bb",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H2.R1.lean",
+      "bytes": 9787,
+      "sha256": "78564936dfa0228f8beed3125ba17a91f67b2fe81756097c2d57b5c690895798",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.lean",
+      "lineage_sha256": "00e26a30caa83eaebcd1d8afbba898cf8b58c1fc6edc568c82b05679f6845b66",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H3.R1.lean",
+      "bytes": 9792,
+      "sha256": "0a64a188604db180703381c5b381f418f5b6bd7e70abbb17bb4830b10f8b64a8",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.lean",
+      "lineage_sha256": "1d8b20962f25189f31a09295a532ed3405f690ac8708ceb6ba6115485e17bd0a",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H4.R1.lean",
+      "bytes": 5366,
+      "sha256": "8232f02567831b8f21def5d907fec4903848aa998dccf578c460c331963c2c58",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.lean",
+      "lineage_sha256": "bfcdefda809434706d8c6e08e556a3ed161a59b41b8c0ec59cc521155e55a521",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H1.R1.lean",
+      "bytes": 9883,
+      "sha256": "260e23bca089ffe6073585641a9c3eb37ddfd85b763f6ba04f443e94ca29aa5d",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.lean",
+      "lineage_sha256": "224ebfd14dfa4d7e477100e57ee5ee17123a4778ac1cfbdbc2dbc0766778e32d",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H2.R1.lean",
+      "bytes": 7590,
+      "sha256": "01e1210d3ad2492361c30f80ef132d96c67a03fd4b2e5a2b1e1719f6ca28687a",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.lean",
+      "lineage_sha256": "21de4b1fa542d55068119a772b6490eff80b238ad9de5c32296a1918031dd4c8",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H3.R1.lean",
+      "bytes": 7617,
+      "sha256": "b259b3f0526702e119ada043c5e58e51bbb0ae3ab2e7f40d73b0c023d1b56cdf",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.lean",
+      "lineage_sha256": "5d13a16e428ec0c86cc0005f56805128a482fcd9441f921d6ad8b91a1af3dcc1",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H4.R1.lean",
+      "bytes": 9775,
+      "sha256": "c4b136cc177f87a482ff931fc78f138d0f5ccd290faa0b9188f21958fc5f960c",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.lean",
+      "lineage_sha256": "ce5bf1b7266079faa1ec1ff27d8f7ccfcf8e86eb17a1594f1779a10669e04e23",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H1.R1.H1.lean",
+      "bytes": 267292,
+      "sha256": "3dd14a2939cce886b97ada2766139f0449dfce26d62bac526f6ed16836546b47",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H1.R1.lean",
+      "lineage_sha256": "cfb7bad49cf3e6032f7141fdbe3217ee8b5209a79bb793315da2a56c5bc109ec",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H1.R1.H2.lean",
+      "bytes": 117471,
+      "sha256": "aa8b8fa6eb2c9557291912cb4f03e8ba2b01291f5cbd7219c2d6474c54b7de72",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H1.R1.lean",
+      "lineage_sha256": "335ffea0c75f8dc3bd3be25d033b3c362083a326805d10f241a680042865160f",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H1.R1.H3.lean",
+      "bytes": 22127,
+      "sha256": "45c8978390f8d19f07b386f0b7bb507cd356bf5219ae156df02a406c267843fd",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H1.R1.lean",
+      "lineage_sha256": "67436836af6e76ecd194c56bfdf3bad32ed4ad454d8ecd6f82cea13e546ec6ea",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H1.R1.H4.lean",
+      "bytes": 18612,
+      "sha256": "15d76cf0568eae9ac9dcdb1c03bf078feb6f3971ec56cc0aaf082ff22f2c1dd8",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H1.R1.lean",
+      "lineage_sha256": "d6d36633ddfd0437bb2e011daaa270c3037687079816d57a48e17ac753382cf8",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H2.R1.H1.lean",
+      "bytes": 729346,
+      "sha256": "7b95e6c3dc39fcf3a2b7234bf844f08f56a6e7ba3137aff5b7c57424cfed8b12",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H2.R1.lean",
+      "lineage_sha256": "339ecda96c100783e75562e09eaec6b73d0fa53a41cc35e511582b1c923b7f01",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H2.R1.H2.lean",
+      "bytes": 901968,
+      "sha256": "def7490e1f20147d70f73c858a4599ac6895bd260f873739271d6c3c3647ceda",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H2.R1.lean",
+      "lineage_sha256": "83611a933832398ffc24874560303252346cec61ebaf825c507a3bf2c9a2a38f",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H2.R1.H3.lean",
+      "bytes": 859520,
+      "sha256": "461cddbf8e5ff661a7857871a95991da7eebe60202f1a513a4b7a2ee97092354",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H2.R1.lean",
+      "lineage_sha256": "59e0d2f3fccce32edd02c2edd1dd6bb2ec5fae09f0760abd34fa3296211b21d9",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H2.R1.H4.lean",
+      "bytes": 827943,
+      "sha256": "a05f67af295b6596e120d8c17b1d8afc13a4ce07f280afd386bb76a920a2ba5f",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H2.R1.lean",
+      "lineage_sha256": "74f18db9f439bc21f10a37436f14b58e1e8395887450fddd2217d2e9ef8972eb",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H3.R1.H1.lean",
+      "bytes": 74372,
+      "sha256": "3bd10e5c3079eeae5774bb2961faf50f3e6da879457a298be91ff61293b664c6",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H3.R1.lean",
+      "lineage_sha256": "3a6817154e1811785fbc6454220117a907b8bcc2c24a39f5ea8d43ac20d72f6a",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H3.R1.H2.lean",
+      "bytes": 926497,
+      "sha256": "57616d96d4bd3e8ffdcc793904d42b7705cbedf5507f0ae9868e86ee2a256753",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H3.R1.lean",
+      "lineage_sha256": "3a12725099eb5fe16beb69f8d30f1ecfa899baf1bab36d1d6fdbec115f32a434",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H3.R1.H3.lean",
+      "bytes": 856877,
+      "sha256": "607ae087812757346c86f4c43c052c78bcfef8f52e528dc125045efbb22610ec",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H3.R1.lean",
+      "lineage_sha256": "d46eec37b4866b03f6f52b2f7367d4cbe611a0ca9473d6f7977edb8620a555a0",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H3.R1.H4.lean",
+      "bytes": 885476,
+      "sha256": "0b45c4e131653b4976dee7282862b8ac1209f4ac1fb47f77831301274bb031bc",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H3.R1.lean",
+      "lineage_sha256": "7fe1d8ad24ab45375c8bacbfe8f6f015cca6ba7933abf585157b3ba290622379",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H4.R1.H1.lean",
+      "bytes": 53066,
+      "sha256": "365ff0fb8bcea659f3db8ce4d02b3cb2ae1cdeb63fdde30c83896ab335cb0dda",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H4.R1.lean",
+      "lineage_sha256": "cdeb93ecedfb0fd72326ca0ea36af597f81745ecdaab92098d10086330ae84bb",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H4.R1.H2.lean",
+      "bytes": 363101,
+      "sha256": "28a2de6480864858625611ccaa231b17782218ef3dce022697870888520176a9",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H4.R1.lean",
+      "lineage_sha256": "8163808e974e7452fd2958fcd1edf9ce6f57f33fc2cc8f38cfcbb8dcc3294ed6",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H4.R1.H3.lean",
+      "bytes": 649860,
+      "sha256": "b36919304063d0cfe4311df5a030aaf02945027e2213299b77bdf1e4164ffdef",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H4.R1.lean",
+      "lineage_sha256": "cdea6dd981dbbb9965c32accad5b00fbd10cfb9cd11e93d1f7e07654de409a42",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H1.R1.H4.R1.H4.lean",
+      "bytes": 284355,
+      "sha256": "c14281d4b8c230ff1e12886351b4bcb8bed047bcec8c9e75d9aa6e23d29e6a15",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H1.R1.H4.R1.lean",
+      "lineage_sha256": "6a1df6b3a359769892c66b5f3d12c2128af32bbe7af236c86c070b1200724ce9",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H1.R1.H1.lean",
+      "bytes": 703464,
+      "sha256": "887af3205e626bf3dc43ff8399543167d8ad7b6f16b722b28f7315f11613400b",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H1.R1.lean",
+      "lineage_sha256": "c37811f5b704431522884fc3a4d9347214031d8c63697b20aabf1eec0f274fd9",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H1.R1.H2.lean",
+      "bytes": 479134,
+      "sha256": "f20f50354372dc5a5bdad93589b7ca82bc1b068801648d79cfea29da570dc060",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H1.R1.lean",
+      "lineage_sha256": "7c00b61455618785624df442f29aa2d4e4ac8d2f6789b2d059ae38c3c8cdc3f0",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H1.R1.H3.lean",
+      "bytes": 588613,
+      "sha256": "14cd96ea0b65b1f8a83dda4e85e74d23cb5f3dfca55169ef66514db1b2507e23",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H1.R1.lean",
+      "lineage_sha256": "5a4b7818ac71ef2e98f683e166e7463ee8746f175f3a060d3369e4810e512037",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H1.R1.H4.lean",
+      "bytes": 537255,
+      "sha256": "b0944f8a600ee802477a83f00965849dd8d928c0061dabd45112339e7c7d4ced",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H1.R1.lean",
+      "lineage_sha256": "0e743b39df8ad380e908a27ea3c17f0173a64bc09aba4273aa0c821906ba568c",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H2.R1.H1.lean",
+      "bytes": 501815,
+      "sha256": "375809b409dc58ec40c24aa038fbe60a7d9a916f0933ada69e81479f9ed936ad",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H2.R1.lean",
+      "lineage_sha256": "e8ff7842fe97a804cc166e6a7bcbf0119159185d2ae0d716fb7daf21af148bfd",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H2.R1.H2.lean",
+      "bytes": 487974,
+      "sha256": "7ef82e38c3ca58a169b7f0e6b9ab1de80d1d033427f67614da4fd894e632ab1e",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H2.R1.lean",
+      "lineage_sha256": "7a87d4e2c7a39210ac85d9de585b78ec18f7d3de40ca96344c77a98e5077a1cc",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H2.R1.H3.lean",
+      "bytes": 608905,
+      "sha256": "9d34464e80cf230fb9d40354a5f5c5d6e07c915bd6dae6896677ce511b331aa9",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H2.R1.lean",
+      "lineage_sha256": "4a80282e10ff3fd24905a42eb6cbe7e585c538e9ddbea4fe7221dec0b5766973",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H2.R1.H4.lean",
+      "bytes": 503328,
+      "sha256": "65c5ae117f97cdf3b760d018de7f9ee83fc616bbbe01b3672664a3067702acf6",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H2.R1.lean",
+      "lineage_sha256": "cfd09000a253e17e9ab4f1161f6341bbc7476b12e7ec454e7cb12fbac8e05587",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H3.R1.H1.lean",
+      "bytes": 743708,
+      "sha256": "c092cabc805f6d304505bff476f013b8cb4e129491bf359fad761630ecc35120",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H3.R1.lean",
+      "lineage_sha256": "e76fd18feb58f83632b7a348b87830081323b300370a8c2a7d702c1fe80ae9ba",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H3.R1.H2.lean",
+      "bytes": 527216,
+      "sha256": "60e25b8e97de5945dca885576d00d280eee364deaa032ed58af9095ff5724b1d",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H3.R1.lean",
+      "lineage_sha256": "e783051eeaa6e8d6f576275884a885d920541aca5d327ace3b94bbf30b15ac10",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H3.R1.H3.lean",
+      "bytes": 347751,
+      "sha256": "fc741b73ecd480e2eaed62718c86cf8f9721b3ebfeea9ff28fa2df7d3c8a0a53",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H3.R1.lean",
+      "lineage_sha256": "cd91e482f64ee2ebc80376d53ad946be00cedfbae62509d801dad33ab844084b",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H3.R1.H4.lean",
+      "bytes": 571672,
+      "sha256": "3e7a5fbdf9f9d936d2357d7d01892ba743f1e02da140ce0833b8c5574819ae42",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H3.R1.lean",
+      "lineage_sha256": "a00d86f2299733ed89cd3727f6d0aa6ed42de98b84229662c19499fff4aa26cc",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H4.R1.H1.lean",
+      "bytes": 577084,
+      "sha256": "f637505da66d6a16d30c2abbecaa94e309a08234b83ba715eeb1ea49ae8785d9",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H4.R1.lean",
+      "lineage_sha256": "604c4d7ea80eee0c2eb2f992dc70fc1557420b8038bce86cc9b46f0e79bbb40c",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H4.R1.H2.lean",
+      "bytes": 529693,
+      "sha256": "b1eb1e1215253d885b4dabab7fc7003d2f5f1a8b8e4ccecbc169af76b9496251",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H4.R1.lean",
+      "lineage_sha256": "dde7f10b62c279a99105531cbbb7b9afee52a9c63e2019e8e40a017f2751bb7a",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H4.R1.H3.lean",
+      "bytes": 345180,
+      "sha256": "580456f8304b88e40f7c5187cf1c554fa5340591771949afdfae6bef0b9193ec",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H4.R1.lean",
+      "lineage_sha256": "e342ab3be6eb30f136d1c6c77265c4449d7139ab8d94e1cdaac6936033b73662",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H2.R1.H4.R1.H4.lean",
+      "bytes": 531443,
+      "sha256": "f7b1261fadbe18e39767893f1a4177b4d53ccf9a7b958f9c8137941a0280129c",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H2.R1.H4.R1.lean",
+      "lineage_sha256": "99f762764e8c8d93892133cb46eb10e0f2d13517062985ddc05d281e22127f81",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H3.R1.H1.R1.H1.lean",
+      "bytes": 619320,
+      "sha256": "88bfeaa612f5079714e72a049bf709634e77b58d3ceca61cf7b9163e235a817e",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H1.R1.lean",
+      "lineage_sha256": "3d344f6b726110b305bf072a2977baa166415e648917e0783f0280d04d392061",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H3.R1.H1.R1.H2.lean",
+      "bytes": 616449,
+      "sha256": "a94a06ac4437d14584b8279df73d902e2ff09ce50f89d7b701b8dc8de47fdb3d",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H1.R1.lean",
+      "lineage_sha256": "ce9a21392af35c2b9045936b71cc430216f26f6ae191447a5756274a68f2b5d9",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H3.R1.H1.R1.H3.lean",
+      "bytes": 622917,
+      "sha256": "913eee0e42bed6e226534a52c3ac57dfbf21be10386263ec49d008c24c240fd1",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H1.R1.lean",
+      "lineage_sha256": "2cf380f03174f4bce0f1d93a42cdd0d1b449541f54cff3c9bea974e5a6dc6287",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H3.R1.H1.R1.H4.lean",
+      "bytes": 612160,
+      "sha256": "2ffb9809aab18e56552dff3f0911ac17c4ad259e34439ffd1843ce825278b47f",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H1.R1.lean",
+      "lineage_sha256": "0a6d5ac4bde788e309060ee0ca281315342fb812d686167c14341ce4b5399ec1",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H3.R1.H2.R1.H1.lean",
+      "bytes": 469111,
+      "sha256": "b04751de8ed8e4af55ab60d707050c739c3e8b126466cc1976929f5cc36d8a29",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H2.R1.lean",
+      "lineage_sha256": "30c739e673b342fcbdcbb84792bc7eaebe3f6364aa51477c1260f328aa88a23b",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H3.R1.H2.R1.H2.lean",
+      "bytes": 464167,
+      "sha256": "775dbc45ee1c7b1bdcb4da5bcb40c65809460837e4619c8fece4a4435108ec5f",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H2.R1.lean",
+      "lineage_sha256": "3aca20d8d5af925b6ace526d3c302fe016b955df82e14a185936857931930c58",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H3.R1.H2.R1.H3.lean",
+      "bytes": 480863,
+      "sha256": "f8afd0445163e2afea4fdc26202960db40eb4cafbf084badd8ec9c51bafc2767",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H2.R1.lean",
+      "lineage_sha256": "d9bcbe624b68824c5b7e9f3584ae40126ce267826e70f339be4385edcc2f9ce0",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H3.R1.H2.R1.H4.lean",
+      "bytes": 618803,
+      "sha256": "ae76ab6d5970123bb2ccf90c1ebd548897094f776dc50dd5ba9d4f732dcdd2ac",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H2.R1.lean",
+      "lineage_sha256": "95921d4ab81bda566819c57e8656b9809ff21868f90b30344aad7c5ddf470c6d",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H3.R1.H3.R1.H1.lean",
+      "bytes": 596979,
+      "sha256": "7bb27297a321e9651e7c97081d87ed21c963fe1118f98d0770def9e4f0da1c5f",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H3.R1.lean",
+      "lineage_sha256": "6f57fc492779e480d8d49811a43efc1b0c68cfbc4c9fdec248bd765a8eb7efd1",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H3.R1.H3.R1.H2.lean",
+      "bytes": 597812,
+      "sha256": "6760eb208c53ebea2feffe3bb78e43fe7ca561471615da39859d575b5a264467",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H3.R1.lean",
+      "lineage_sha256": "43ddb052287c35210775b9a8b77f217453eeccb060f7af39f849eeb6e5d67778",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H3.R1.H3.R1.H3.lean",
+      "bytes": 619290,
+      "sha256": "59b3b33c93cc40618c1f93a8f77eb15453c7d970a21ec6f0bd13cff9da01af39",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H3.R1.lean",
+      "lineage_sha256": "de1a1f581f1e2e6538e17b81601a68ca936dfc06dd061967c6ce1d2728d7b609",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H3.R1.H3.R1.H4.lean",
+      "bytes": 604904,
+      "sha256": "a58d7a08e97656401a8b0ba9f7ec4c385dc6d7f07fa5cce6a34bc5a717adc576",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H3.R1.lean",
+      "lineage_sha256": "fa1543885669ec27fc907b64447fae94509d1ca15ce4c78a640722a8a6d1671e",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H3.R1.H4.R1.H1.lean",
+      "bytes": 451426,
+      "sha256": "fcf4d447374e040e1f9f640893bd044ed045a9b88e1c201631a83242fc94a9a4",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H4.R1.lean",
+      "lineage_sha256": "e1c11d535709edfea507cd8ddfdd031a67fa481332fa69282bf790cdaf161cde",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H3.R1.H4.R1.H2.lean",
+      "bytes": 446905,
+      "sha256": "91169802661f8d1237428f8acbbfec89d2cf0f4f34f05450bd61afc986da9b6b",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H3.R1.H4.R1.lean",
+      "lineage_sha256": "c5fb7348c687dd18a40354b1ef34d9c5944e6a6068161d369c68952a51788d26",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H4.R1.H1.R1.H1.lean",
+      "bytes": 446201,
+      "sha256": "2bd542716381865e0e9c93515252500e66b0454cb1d7b6d1865dd4012ef468bc",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H1.R1.lean",
+      "lineage_sha256": "06a89523973be14758ddaa162d66a87a6832d3fa176c016c90246c12fc087669",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H4.R1.H1.R1.H2.lean",
+      "bytes": 575435,
+      "sha256": "7be99ff74301446d5872d16bb7c1f7ebcb54b9444c4008cc64eea3354db7568c",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H1.R1.lean",
+      "lineage_sha256": "cce00c2353bd73670a14e25055af871ee862ef9e2e3864edefb50e5fd8363f0d",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H4.R1.H1.R1.H3.lean",
+      "bytes": 661773,
+      "sha256": "8d93e4696bcc062b09154aae2ff189babae921a4febca2f2091a2df01990605a",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H1.R1.lean",
+      "lineage_sha256": "b9620e030d2eb4e2acf25e1b9ce2b55e3d0cefd3aab1f5b3bcc19fa69b1ae45f",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H4.R1.H1.R1.H4.lean",
+      "bytes": 528671,
+      "sha256": "16415a2b8a8af76a9ccf7c9fe003e09adf27443b5d10b3616711ed1faa98f3cd",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H1.R1.lean",
+      "lineage_sha256": "d5926ad7945b76c719b2601f765637af9831bd482f56ae3f76b4126df132bca3",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H4.R1.H2.R1.H1.lean",
+      "bytes": 361484,
+      "sha256": "5653955dbed36cf69b63c7413c89e4f9d6660b087483be356c0b5711781592eb",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H2.R1.lean",
+      "lineage_sha256": "d795cbaa1f3dcda4d711816a22fa8b1d3aa75055481ebe8604158dd136520150",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H4.R1.H2.R1.H2.lean",
+      "bytes": 604398,
+      "sha256": "96810a13a54b188d4623d087e5a1d8d4fccfa3b86baad57ca793b18d2e27c5dd",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H2.R1.lean",
+      "lineage_sha256": "591ea485bd7358eedf9f27373e343f5d0daca799af6db51f1c0f3f0e6ffa901c",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H4.R1.H2.R1.H3.lean",
+      "bytes": 540835,
+      "sha256": "195b178a1641c24427d7ae64047063d276aae4d2c29c17d7d269c4840be4ecee",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H2.R1.lean",
+      "lineage_sha256": "0231e859af6af4c7e46a38e13f8bbc31cf3f2052b6079136eb82952599ed7872",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H4.R1.H3.R1.H1.lean",
+      "bytes": 433738,
+      "sha256": "7ffa196aba162c868cfde2b4408a42b91dc5645518c5f0b7f61aa2864247da18",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H3.R1.lean",
+      "lineage_sha256": "87375908df55e7cd72ccd3b8959f09d2f7f70450369e2fad4f96107afabba5f0",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H4.R1.H3.R1.H2.lean",
+      "bytes": 373419,
+      "sha256": "3593f2b5fd4789e31e5c3f1b207fe21f2a9324b03360625888ddf65afd388dbe",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H3.R1.lean",
+      "lineage_sha256": "90a11b8c603d1b02f6bb9bd8e3acf7797f2a3f2293ac8d04858abd0587de9216",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H4.R1.H3.R1.H3.lean",
+      "bytes": 608784,
+      "sha256": "2722d51081bed7a63c18d4aa1e94c57435361de8ba2ac415aeb9feafb4af5f13",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H3.R1.lean",
+      "lineage_sha256": "ddb71213317cfdcda94d07aeccd2200a4764bf508c26f90ef39638d0ceb68663",
+      "group": "continuation",
+      "local_snapshot": "unconfirmed"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H4.R1.H4.R1.H1.lean",
+      "bytes": 511422,
+      "sha256": "91d507d80f2b9440379721ad1bf31087892e66e069e120cc8d39812bd30ad8fd",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H4.R1.lean",
+      "lineage_sha256": "9ffaff8c40e45d1908263d7d5f546a7bfa54c6944f5cb0b390766b7d097f9077",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H4.R1.H4.R1.H2.lean",
+      "bytes": 553695,
+      "sha256": "e884d1c502c2f9ffb35af6cd8d01621d96bfd42c27b1684afb97d63c63f23ac8",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H4.R1.lean",
+      "lineage_sha256": "4a075feed3fcdf926455c55ccb5cb2a3ce562c241e2ffd4a27756aff443c381e",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H4.R1.H4.R1.H3.lean",
+      "bytes": 557391,
+      "sha256": "a9fb1648baca2e9ba59e563432775ae6877dd8675c783c5e36a4b6e2324bf081",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H4.R1.lean",
+      "lineage_sha256": "8e03f7ce78d56cea4ef214f51356d3bce17e0490520aa09471c0e56cb3661592",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    },
+    {
+      "path": "proofs/maximum-four-point-circles-in-the-plane.R1.H4.R1.H4.R1.H4.lean",
+      "bytes": 586686,
+      "sha256": "66e5a24d9f1c790eeb207cfdd27651894cd8044aded48dd5c1bae9ae3e53603c",
+      "parent": "reductions/maximum-four-point-circles-in-the-plane.R1.H4.R1.H4.R1.lean",
+      "lineage_sha256": "aa4dd3a0cf976ad564ea13f4b9e202343b53a15e8e52bd33a455fbcb2e17ac97",
+      "group": "continuation",
+      "local_snapshot": "recorded"
+    }
+  ]
+}

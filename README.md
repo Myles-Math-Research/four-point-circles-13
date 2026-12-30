@@ -1,2 +1,50 @@
-# four-point-circles-13
-Thirteen distinct points determine at most 55 circles containing exactly four of them. A sharp construction, Lean 4 proof and reproducible certificates.
+# Four-point circles on thirteen points
+
+[Paper (PDF)](manuscript/paper.pdf) · [Lean theorem](real/CirclesRealProof.lean) · [Reproduce the proof](REPRODUCE.md) · [中文](README.zh.md)
+
+**The maximum is 55.** Place thirteen distinct points anywhere in the real plane. Count each circle that contains exactly four of them once. A fifth point on the same circle removes it from the count. Collinearities are allowed.
+
+## How to draw all 55
+
+Stretch a regular thirteen-gon vertically by a factor of two. Label its vertices from 0 to 12 in cyclic order, starting at the point on the positive horizontal axis.
+
+$$
+p_k=(\cos(2\pi k/13),\ 2\sin(2\pi k/13)).
+$$
+
+Four **different** labels give a circle exactly when they sum to a multiple of 13. The labels 0, 1, 2 and 10 work. The triple 0, 1 and 11 would need another 1, so it cannot be completed. Translating every label by one adds four to the sum modulo 13. That cycles through all residues, so exactly one thirteenth of the 715 four-element subsets work.
+
+The construction is due to [Lin and coauthors, §4.1](https://arxiv.org/pdf/1607.06597v4#page=13). The question at thirteen points is whether any other arrangement can do better.
+
+## Why a 56th circle is impossible
+
+Lifting the points to the paraboloid turns the circles into planes. At most 19 qualifying planes pass through any one point. A configuration with 56 planes would have 224 incidences. If at most one point reached degree 18, the total could reach only $19+12\cdot17=223$.
+
+The proof therefore studies two projection centers at once. It classifies their possible views of the other points and checks which pairs fit a single spatial configuration. The two-center bound below rules out 56.
+
+| What we count | Extra hypothesis | Sharp maximum |
+| --- | --- | ---: |
+| Four-point circles, also valid if four-point lines count | None | **55** |
+| Four-point planes in real projective three-space, no three points collinear | Two points each on at least 18 such planes | **53** |
+| Four-point circles and lines in the plane | Two points each on at least 18 such circles or lines | **51** |
+
+The last bound also holds for circles alone with the degree condition on circles alone. The [results](RESULTS.md) explain the sharp examples and the scope of each proof.
+
+
+## What has been checked
+
+The [Lean 4.36.0 development](REPRODUCE.md) proves the exact maximum of 55 and the conditional spatial upper bound of 53. The [kernel audit](evidence/lean-audit.md) covers 901 local modules. The real-plane theorem uses Mathlib. The proof of the conditional planar upper bound of 51 uses a separate exact computation. The [Lean 4.33.1 archive](ports/lean433/README.md) preserves a different port with 16 proof leaves still unconfirmed in its recorded run.
+
+To check the core source inventory without installing Lean, run `python3 -B build.py check`. To verify all distributed file hashes, run `python3 -B verify_release.py`. The [replay guide](REPRODUCE.md) gives the commands for rebuilding the proof.
+
+## Further questions
+
+Which configurations attain 55? In particular, can the four-point circles of every extremal set be described by the same modular rule after relabeling? The upper bound alone leaves this open. A second project would be to formalize the remaining quadric test for 51.
+
+## Credits and reuse
+
+[Myles-Li](https://github.com/Myles-Li) directed this project with AI assistance. The [paper](manuscript/paper.pdf) describes the methods and tools. The [prior work notes](PRIOR_WORK.md) credit the ellipse construction, the orchard problem literature and the 2022 emath discussion.
+
+[MOAI-cloud](https://github.com/MOAI-cloud) contributed the [first complete Lean proof of this problem merged by Left to Solve](https://github.com/lefttosolve2/open-math-agents/pull/408070). Its [opening comments](https://github.com/lefttosolve2/open-math-agents/blob/39f1562473065f41c1853348af6eb210b3105030/proofs/maximum-four-point-circles-in-the-plane.lean#L22-L27) credit the emath discussion and [Myles-Li’s two-projection plan](https://github.com/lefttosolve2/open-math-agents/pull/404297). This repository publishes our own proof and associated computations.
+
+Original code and Lean sources use the [MIT license](LICENSE). Original prose and figures use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [third-party notices](THIRD_PARTY.md) for exceptions.
