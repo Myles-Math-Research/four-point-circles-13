@@ -1,0 +1,29 @@
+Lean 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+The six files below were checked against existing core proof objects.
+This run reused the upper-bound graph. It did not rebuild that graph.
+
+3a9139607cac9aff537adc786ccc8e024109e54c3911cf68bbacec798a911edc  EllipseDegrees.lean
+'Circles.Ellipse.Degrees.occurrences_eq' depends on axioms: [propext]
+'Circles.Ellipse.Degrees.count_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circles.Ellipse.Degrees.of_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+4a79c216af8267ba301fddefb217680c8646fec2c3c747ba1f10a83d5623b039  EllipseExhaustive.lean
+'Circles.Ellipse.Degrees.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+e9a24281ed7b46e8cd2e769f76fd2aca59dedd84d56551d4b83bea7fbbcdb9b8  EllipsePairs.lean
+'Circles.Ellipse.Degrees.shared_eq' depends on axioms: [propext]
+'Circles.Ellipse.Degrees.two_bipartite' depends on axioms: [propext]
+'Circles.Ellipse.Degrees.pair_totals' depends on axioms: [propext]
+'Circles.Ellipse.Degrees.pairs_of_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+120614b539287ee81c6475bdde768301e084911eaaf0752e69ede54bcc4e8b9a  EllipseGeometry.lean
+'Circles.Ellipse.Degrees.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circles.Ellipse.Degrees.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circles.Ellipse.Degrees.ellipse55' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ce9fbe8addb999dea0fc7e45323e74fbc0493f13f8ccb193d4d84bfc2e7d0388  EllipseMaximal.lean
+'Circles.Ellipse.Degrees.of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+aa12482d45abf9829a8c05d4ba87a6dda441c867cad51a5cbf2e300eb49b569b  EllipseAll.lean
+'Circles.Ellipse.Degrees.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circles.Ellipse.Degrees.full_example' depends on axioms: [propext, Classical.choice, Quot.sound]

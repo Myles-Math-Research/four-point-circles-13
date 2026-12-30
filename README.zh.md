@@ -1,6 +1,6 @@
 # 平面上 13 个点，最多能画出多少个四点圆？
 
-[英文首页](README.md) · [论文 PDF](manuscript/paper.pdf) · [Lean 主定理](real/CirclesRealProof.lean) · [复验步骤](REPRODUCE.md)
+[英文首页](README.md) · [论文 PDF](manuscript/paper.pdf) · [Lean 主定理](real/CirclesRealProof.lean) · [复验步骤](REPRODUCE.md) · [后续结果](extensions/README.md)
 
 **答案是 55 个。** 在平面上放 13 个不同的点，允许有些点在同一直线上。每个圆必须恰好经过其中 4 个点才算。经过 5 个或更多点的圆一律不计，同一个圆只算一次。
 
@@ -14,8 +14,10 @@ $$
 
 在这个图形里，四个**不同**的编号对应的点共圆，当且仅当它们的和是 13 的倍数。
 
-- 选 0、1、2，可以补上 10。四个数加起来等于 13。
-- 选 0、1、11，能补的只有 1。这个点已经用过，凑不齐四个不同的点。
+![两个和都等于 13 的例子，左侧经过四个不同的点，右侧的 6 重复了](figures/ellipse.svg)
+
+- 左图选 0、2、5，可以补上 6。四个数加起来等于 13，圆恰好经过四个不同的点。
+- 右图选 0、1、6，能补的只有 6。圆在 6 号点和椭圆相切，实际只经过三个不同的点，所以不计。
 
 把每个编号都向前挪一位，到了 12 再回到 0。四个编号的和除以 13 的余数就增加 4，再对 13 取余。重复操作会遍历全部 13 个余数，所以 715 种选四点的方法中，恰好有 $715/13=55$ 种符合条件。这一构造来自 [Lin 等人的论文第 4.1 节](https://arxiv.org/pdf/1607.06597v4#page=13)。
 
@@ -34,13 +36,21 @@ $$
 - **51** 是平面中有两个点各自至少经过 18 个计数对象时的精确上界。可以只数圆，也可以将圆和直线一起数。上界另用精确计算，尚未全部形式化。
 - [Lean 4.33.1 存档](ports/lean433/README.md)是按网站格式另做的版本，留存的复验记录中还有 16 个末端证明未确认。
 
+## 达到 55 个圆的图形长什么样？
+
+**每个点都在 15 到 18 个圆上，至少 10 个点恰好在 17 个圆上。** [Lean 证明](extensions/profiles/README.md)先把每个点经过的圆数归纳成六种可能的分布。再用[几何证明和两套精确计算](extensions/equality19/README.md)排除其中三种。这一步还没有完全形式化。
+
+- 椭圆例子里，0 号点在 16 个圆上，另外 12 个点各在 17 个圆上。[点对的计数](extensions/ellipse55/README.md)也通过了 Lean。
+- [有些图形](extensions/other55/SMOOTH.md)的 13 个点甚至不在同一条圆锥曲线上，却仍能画出 55 个圆，共圆的编号组合和椭圆例子完全相同。
+- 如果规定恰有 0、1、2、3、4 条直线各自经过恰好四点，四点圆的[最大数](extensions/inversion/INVERSION.md)依次是 **55、54、53、52、51**。这些例子有数学证明和整数证书。
+
 ## 还可以研究什么？
 
 达到 55 的所有图形，能否都给这 13 个点重新编号，使它们的四点圆恰好符合上述规则？证明最大值还不能回答这个问题。另一个方向是把 51 的上界中剩下的精确计算也交给 Lean 核验。
 
 ## 工作来源与许可
 
-本项目由 [Myles-Li](https://github.com/Myles-Li) 主持，使用 AI 辅助研究。[论文](manuscript/paper.pdf)和[前作说明](PRIOR_WORK.md)列出了方法、工具与已有成果。
+这是 [Myles Li](https://github.com/Myles-Li) 主持的个人研究项目。上图的例子源于他对编号不能重复使用的观察。OpenAI Codex 代理参与推导、编程与写作，GPT-6.3 Astra 辅助探索和复核。[论文](manuscript/paper.pdf)和[前作说明](PRIOR_WORK.md)列出了方法、工具与已有成果。
 
 [MOAI-cloud](https://github.com/MOAI-cloud) 提交了 Left to Solve 首份合并的[本题完整 Lean 证明](https://github.com/lefttosolve2/open-math-agents/pull/408070)。该证明的[开头注释](https://github.com/lefttosolve2/open-math-agents/blob/39f1562473065f41c1853348af6eb210b3105030/proofs/maximum-four-point-circles-in-the-plane.lean#L22-L27)注明了 2022 年数学论坛的讨论和 [Myles-Li 的双投影方案](https://github.com/lefttosolve2/open-math-agents/pull/404297)。这里公开的是本项目自己的证明和计算材料。
 

@@ -1,0 +1,13 @@
+DegreeProfiles.lean
+SHA-256 5856f180a6211c8dd8054eca873e344b08ff8c75a765c9ea1b6947457f0ea409
+Lean 4.36.0, -j1, exit 0
+Local replay used existing CirclesProof objects.
+'Circles.Profiles.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circles.Profiles.spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circles.Profiles.planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ProfilesCore.lean
+SHA-256 39cdaaf98632c10240310d5e28bbcb0ea8cd90b16bc28157e139865203d0eba7
+Lean 4.33.1, -j1, exit 0
+Standalone arithmetic proof.
+'Circles.Profiles.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]

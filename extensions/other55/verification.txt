@@ -1,0 +1,22 @@
+Lean 4.36.0, standalone modules, -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false, exit 0
+
+f0df7148ddf01ca78bb4eb02e2aac16bc5f4fec401440700ea784bf6e9771ca8  EqualityCore.lean
+'Other55.dualFano' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Other55.parityTable' does not depend on any axioms
+'Other55.parityImpossible' depends on axioms: [propext, Quot.sound]
+'Other55.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Other55.smallDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Other55.periodNeeded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+9f3612d2696274c36f384052294978ac6d1b3a8c9f31d75d832d71f8d2bb031a  CyclicCheck.lean
+'Other55.Cyclic.sizes' does not depend on any axioms
+'Other55.Cyclic.degrees' does not depend on any axioms
+'Other55.Cyclic.codegrees' does not depend on any axioms
+'Other55.Cyclic.common_complements' does not depend on any axioms
+
+b69bc57577318e8b247dcfd195bbd6ab14ffff533273829cad8f2a2a6ac52310  QuarticCore.lean
+'Other55.Smooth.common_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Other55.Smooth.no_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Other55.Smooth.simple_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Other55.Smooth.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Other55.Smooth.parameter_injective' depends on axioms: [propext, Classical.choice, Quot.sound]

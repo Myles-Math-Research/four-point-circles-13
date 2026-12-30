@@ -1,0 +1,13 @@
+label 0 matchings 268 {'bounded': 168, 'excluded': 98, 'residual21': 1, 'residual25': 1}
+label 2 matchings 364 {'bounded': 176, 'bounded_line': 1, 'excluded': 187}
+label 3 matchings 366 {'bounded': 271, 'excluded': 92, 'residual23': 1, 'residual26': 1, 'residual32': 1}
+label 4 matchings 365 {'bounded': 256, 'excluded': 109}
+label 5 matchings 365 {'bounded': 256, 'excluded': 109}
+label 6 matchings 366 {'bounded': 271, 'excluded': 92, 'residual23': 1, 'residual26': 1, 'residual32': 1}
+label 7 matchings 268 {'bounded': 168, 'excluded': 98, 'residual21': 1, 'residual25': 1}
+label 9 matchings 364 {'bounded': 176, 'bounded_line': 1, 'excluded': 187}
+label 10 matchings 299 {'bounded': 225, 'excluded': 71, 'residual28': 1, 'residual36': 2}
+label 11 matchings 299 {'bounded': 225, 'excluded': 71, 'residual28': 1, 'residual36': 2}
+prime and image 1009 383
+total 3324 {'bounded': 2192, 'bounded_line': 2, 'excluded': 1114, 'residual21': 2, 'residual23': 2, 'residual25': 2, 'residual26': 2, 'residual28': 2, 'residual32': 2, 'residual36': 4}
+No chart 18/8302 under the equality and degree assumptions.

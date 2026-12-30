@@ -1,6 +1,6 @@
 # Four-point circles on thirteen points
 
-[Paper (PDF)](manuscript/paper.pdf) · [Lean theorem](real/CirclesRealProof.lean) · [Reproduce the proof](REPRODUCE.md) · [中文](README.zh.md)
+[Paper (PDF)](manuscript/paper.pdf) · [Lean theorem](real/CirclesRealProof.lean) · [Reproduce the proof](REPRODUCE.md) · [Further results](extensions/README.md) · [中文](README.zh.md)
 
 **The maximum is 55.** Place thirteen distinct points anywhere in the real plane. Count each circle that contains exactly four of them once. A fifth point on the same circle removes it from the count. Collinearities are allowed.
 
@@ -12,7 +12,11 @@ $$
 p_k=(\cos(2\pi k/13),\ 2\sin(2\pi k/13)).
 $$
 
-Four **different** labels give a circle exactly when they sum to a multiple of 13. The labels 0, 1, 2 and 10 work. The triple 0, 1 and 11 would need another 1, so it cannot be completed. Translating every label by one adds four to the sum modulo 13. That cycles through all residues, so exactly one thirteenth of the 715 four-element subsets work.
+Four **different** labels give a circle exactly when they sum to a multiple of 13. In the left drawing, 0, 2, 5 and 6 work. On the right, 0, 1 and 6 would need another 6. The circle touches the ellipse at 6 and passes through only three distinct vertices.
+
+![A circle through four distinct labels and one through only three because the last label repeats](figures/ellipse.svg)
+
+Translating every label by one adds four to the sum modulo 13. That cycles through all residues, so exactly one thirteenth of the 715 four-element subsets work.
 
 The construction is due to [Lin and coauthors, §4.1](https://arxiv.org/pdf/1607.06597v4#page=13). The question at thirteen points is whether any other arrangement can do better.
 
@@ -37,13 +41,15 @@ The [Lean 4.36.0 development](REPRODUCE.md) proves the exact maximum of 55 and t
 
 To check the core source inventory without installing Lean, run `python3 -B build.py check`. To verify all distributed file hashes, run `python3 -B verify_release.py`. The [replay guide](REPRODUCE.md) gives the commands for rebuilding the proof.
 
-## Further questions
+## What do all arrangements with 55 circles have in common?
 
-Which configurations attain 55? In particular, can the four-point circles of every extremal set be described by the same modular rule after relabeling? The upper bound alone leaves this open. A second project would be to formalize the remaining quadric test for 51.
+Every point belongs to **15 to 18 circles**, and at least ten of the thirteen points belong to exactly 17. [Lean gives six possible degree distributions](extensions/profiles/README.md). A [geometric proof with an exact certificate](extensions/equality19/README.md) eliminates three of them in the plane. The latter step is outside Lean.
+
+The [further results](extensions/README.md) also give examples on no conic, a condition that forces the modular pattern, and the exact maximum of $55-k$ circles if there are exactly $k$ four-point lines for $0\le k\le4$. We leave open whether every set attaining 55 circles has the same pattern of four-element subsets after relabeling.
 
 ## Credits and reuse
 
-[Myles-Li](https://github.com/Myles-Li) directed this project with AI assistance. The [paper](manuscript/paper.pdf) describes the methods and tools. The [prior work notes](PRIOR_WORK.md) credit the ellipse construction, the orchard problem literature and the 2022 emath discussion.
+This is a personal research project by [Myles Li](https://github.com/Myles-Li), who directed the work and pointed out why the fourth label must be new. OpenAI Codex agents developed the arguments, software and text, with additional GPT-6.3 Astra assistance. The [paper](manuscript/paper.pdf) describes the methods and tools. The [prior work notes](PRIOR_WORK.md) credit the ellipse construction, the orchard problem literature and the 2022 emath discussion.
 
 [MOAI-cloud](https://github.com/MOAI-cloud) contributed the [first complete Lean proof of this problem merged by Left to Solve](https://github.com/lefttosolve2/open-math-agents/pull/408070). Its [opening comments](https://github.com/lefttosolve2/open-math-agents/blob/39f1562473065f41c1853348af6eb210b3105030/proofs/maximum-four-point-circles-in-the-plane.lean#L22-L27) credit the emath discussion and [Myles-Li’s two-projection plan](https://github.com/lefttosolve2/open-math-agents/pull/404297). This repository publishes our own proof and associated computations.
 
