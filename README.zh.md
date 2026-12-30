@@ -14,11 +14,6 @@ $$
 
 在这个图形里，四个**不同**的编号对应的点共圆，当且仅当它们的和是 13 的倍数。
 
-![两个和都等于 13 的例子，左侧经过四个不同的点，右侧的 6 重复了](figures/ellipse.svg)
-
-- 左图选 0、2、5，可以补上 6。四个数加起来等于 13，圆恰好经过四个不同的点。
-- 右图选 0、1、6，能补的只有 6。圆在 6 号点和椭圆相切，实际只经过三个不同的点，所以不计。
-
 把每个编号都向前挪一位，到了 12 再回到 0。四个编号的和除以 13 的余数就增加 4，再对 13 取余。重复操作会遍历全部 13 个余数，所以 715 种选四点的方法中，恰好有 $715/13=55$ 种符合条件。这一构造来自 [Lin 等人的论文第 4.1 节](https://arxiv.org/pdf/1607.06597v4#page=13)。
 
 ## 为什么摆不出第 56 个？
@@ -50,7 +45,7 @@ $$
 
 ## 工作来源与许可
 
-这是 [Myles Li](https://github.com/Myles-Li) 主持的个人研究项目。上图的例子源于他对编号不能重复使用的观察。OpenAI Codex 代理参与推导、编程与写作，GPT-6.3 Astra 辅助探索和复核。[论文](manuscript/paper.pdf)和[前作说明](PRIOR_WORK.md)列出了方法、工具与已有成果。
+这是 [Myles Li](https://github.com/Myles-Li) 主持的个人研究项目。OpenAI Codex 代理参与推导、编程与写作，GPT-6.3 Astra 辅助探索和复核。[论文](manuscript/paper.pdf)和[前作说明](PRIOR_WORK.md)列出了方法、工具与已有成果。
 
 [MOAI-cloud](https://github.com/MOAI-cloud) 提交了 Left to Solve 首份合并的[本题完整 Lean 证明](https://github.com/lefttosolve2/open-math-agents/pull/408070)。该证明的[开头注释](https://github.com/lefttosolve2/open-math-agents/blob/39f1562473065f41c1853348af6eb210b3105030/proofs/maximum-four-point-circles-in-the-plane.lean#L22-L27)注明了 2022 年数学论坛的讨论和 [Myles-Li 的双投影方案](https://github.com/lefttosolve2/open-math-agents/pull/404297)。这里公开的是本项目自己的证明和计算材料。
 
